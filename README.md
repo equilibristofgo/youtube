@@ -5,6 +5,7 @@ Generación programática de vídeos técnicos de Inteligencia Artificial y Go p
 * **Animación Facial por IA:** SadTalker / EchoMimic acelerado en **GPU Intel Arc (XPU / Level Zero)**.
 * **Tarjetas de Código Híbridas 1080p:** Sintaxis en Go con resaltado de líneas, terminal y gráficas reales de `gonum/plot`.
 * **Simulación Interactiva:** Captura automatizada a 60 FPS de simuladores Ebiten (`10-neuron-js-golang` y `11-juego-final`).
+* **Grabación Automatizada en VS Code Web + MCP (1080p):** Captura desatendida con Playwright + FFmpeg de Roo Code, Continue.dev y el Embudo determinista (`ruleguard` + `gremlins`). Ver [docs/GUIA_GRABACION_VSCODE_WEB_MCP.md](./docs/GUIA_GRABACION_VSCODE_WEB_MCP.md).
 * **Montaje Headless en Blender VSE:** Composición por capas y renderizado 1080p a 25 FPS sin abrir GUI.
 * **Publicación Directa:** Subida automatizada con metadatos y timestamps usando `yutu` (OAuth 2.0).
 
