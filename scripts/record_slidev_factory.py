@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 SLIDEV_DIR = Path("/home/jose/workspace/equilibristofgo/youtube/slidev")
 OUT_CLIP = Path("/home/jose/workspace/equilibristofgo/youtube/05-post/clips/clip_factoria_gojig_comic_15s_1080p.mp4")
+OUT_XRAY = Path("/home/jose/workspace/equilibristofgo/youtube/05-post/clips/clip_duck_xray_zoom_1080p.mp4")
 OUT_SLIDE = Path("/home/jose/workspace/equilibristofgo/youtube/05-post/tarjetas/slide_resumen_gojig_1080p.png")
 PORT = 3035
 URL = f"http://127.0.0.1:{PORT}"
@@ -78,6 +79,27 @@ def main():
             OUT_SLIDE.parent.mkdir(parents=True, exist_ok=True)
             page2.screenshot(path=str(OUT_SLIDE))
             ctx2.close()
+
+            # Grabar Slide 3 (DuckXrayZoom: 7 pasos x 4s = 28s) a 1080p
+            raw_xray_dir = Path("/tmp/slidev_xray_raw")
+            shutil.rmtree(raw_xray_dir, ignore_errors=True)
+            raw_xray_dir.mkdir(parents=True, exist_ok=True)
+            ctx3 = browser.new_context(
+                viewport={"width": 1920, "height": 1080},
+                record_video_dir=str(raw_xray_dir),
+                record_video_size={"width": 1920, "height": 1080},
+            )
+            page3 = ctx3.new_page()
+            xray_rec_start = time.time()
+            page3.goto(f"{URL}/", wait_until="networkidle", timeout=30000)
+            time.sleep(0.5)
+            page3.keyboard.press("ArrowRight")
+            time.sleep(0.5)
+            page3.keyboard.press("ArrowRight")
+            time.sleep(0.4)
+            xray_trim_start = max(0.0, time.time() - xray_rec_start)
+            time.sleep(28.4)
+            ctx3.close()
             browser.close()
 
         webms = list(raw_dir.glob("*.webm"))
@@ -99,7 +121,26 @@ def main():
             check=True,
         )
         shutil.rmtree(raw_dir, ignore_errors=True)
+
+        xray_webms = list(raw_xray_dir.glob("*.webm"))
+        if xray_webms:
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-ss", f"{xray_trim_start:.2f}",
+                    "-i", str(xray_webms[0]),
+                    "-t", "28.0",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-preset", "fast", str(OUT_XRAY),
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=True,
+            )
+            shutil.rmtree(raw_xray_dir, ignore_errors=True)
+
         print(f"🎉 Animación cómic 15s: {OUT_CLIP} ({OUT_CLIP.stat().st_size // 1024} KB)")
+        print(f"🔬 Animación X-Ray Zoom 28s: {OUT_XRAY} ({OUT_XRAY.stat().st_size // 1024} KB)")
         print(f"🖼️ Slide resumen 1080p: {OUT_SLIDE} ({OUT_SLIDE.stat().st_size // 1024} KB)")
     finally:
         proc.terminate()
