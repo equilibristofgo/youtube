@@ -20,9 +20,102 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 DEFAULT_WORKSPACE = Path("/home/jose/workspace/sandbox/golang/mpc")
+DEFAULT_TOOLS_WORKSPACE = Path("/home/jose/workspace/equilibristofgo/sandbox/15_golang_tools")
 DEFAULT_CLIPS_DIR = Path("/home/jose/workspace/equilibristofgo/youtube/05-post/clips")
 PORT = 8088
 BASE_URL = f"http://127.0.0.1:{PORT}"
+
+TOOLS_DEMOS = {
+    "01": {
+        "name": "gopls",
+        "file": "01_gopls_lsp/order.go",
+        "output": "clip_tool_01_gopls_1080p.mp4",
+        "cmds": [
+            ("gopls references 01_gopls_lsp/order.go:5:6", 3.5),
+            ("gopls rename -d 01_gopls_lsp/order.go:5:6 PurchaseOrder", 4.5),
+        ],
+    },
+    "02": {
+        "name": "ast_types",
+        "file": "02_go_ast_types/main.go",
+        "output": "clip_tool_02_ast_types_1080p.mp4",
+        "cmds": [("go run ./02_go_ast_types", 5.0)],
+    },
+    "03": {
+        "name": "goimports",
+        "file": "03_goimports/main.go",
+        "output": "clip_tool_03_goimports_1080p.mp4",
+        "cmds": [("go run ./03_goimports", 4.5)],
+    },
+    "04": {
+        "name": "go_vet",
+        "file": "04_go_vet/bad/vet_bugs.go",
+        "output": "clip_tool_04_go_vet_1080p.mp4",
+        "cmds": [
+            ("go build ./04_go_vet/bad/... && echo 'Compila OK... pero:'", 3.0),
+            ("go vet ./04_go_vet/bad/...", 4.0),
+            ("go vet ./04_go_vet/good/... && echo '✅ go vet CLEAN'", 3.5),
+        ],
+    },
+    "05": {
+        "name": "ssa_nilness",
+        "file": "05_ssa_nilness/main.go",
+        "output": "clip_tool_05_ssa_nilness_1080p.mp4",
+        "cmds": [("go run ./05_ssa_nilness", 5.0)],
+    },
+    "06": {
+        "name": "fieldalignment",
+        "file": "06_fieldalignment/main.go",
+        "output": "clip_tool_06_fieldalignment_1080p.mp4",
+        "cmds": [("go run ./06_fieldalignment", 5.0)],
+    },
+    "07": {
+        "name": "race_leaks",
+        "file": "07_race_leaks/bad/race_test.go",
+        "output": "clip_tool_07_race_leaks_1080p.mp4",
+        "cmds": [
+            ("go test -v ./07_race_leaks/bad/...", 3.5),
+            ("go test -race -v ./07_race_leaks/bad/...", 5.0),
+            ("go test -race -v ./07_race_leaks/good/...", 4.5),
+        ],
+    },
+    "08": {
+        "name": "delve",
+        "file": "08_delve_dlv/discount.go",
+        "output": "clip_tool_08_delve_1080p.mp4",
+        "cmds": [
+            ("go test -v ./08_delve_dlv/...", 3.5),
+            ("dlv test ./08_delve_dlv --allow-non-terminal-interactive=true --init <(printf 'break discount.go:6\\ncontinue\\nargs\\nlocals\\nquit\\n')", 5.5),
+        ],
+    },
+    "09": {
+        "name": "ruleguard",
+        "file": "09_golangci_ruleguard/bad/duck.go",
+        "output": "clip_tool_09_ruleguard_1080p.mp4",
+        "cmds": [
+            ("ruleguard -rules 09_golangci_ruleguard/.clef/gof_strategy.go ./09_golangci_ruleguard/bad/...", 4.5),
+            ("ruleguard -rules 09_golangci_ruleguard/.clef/gof_strategy.go ./09_golangci_ruleguard/good/... && echo '✅ RULEGUARD PASS (0 tokens)'", 4.5),
+        ],
+    },
+    "10": {
+        "name": "gremlins",
+        "file": "10_gremlins_mutation/machine.go",
+        "output": "clip_tool_10_gremlins_1080p.mp4",
+        "cmds": [
+            ("go test -v ./10_gremlins_mutation/...", 3.5),
+            ("gremlins unleash ./10_gremlins_mutation", 5.5),
+        ],
+    },
+    "11": {
+        "name": "fuzz_escape",
+        "file": "11_fuzz_and_escape/parser.go",
+        "output": "clip_tool_11_fuzz_escape_1080p.mp4",
+        "cmds": [
+            ("go test -fuzz=FuzzParseKeyValue -fuzztime=2s ./11_fuzz_and_escape/...", 5.5),
+            ("go build -gcflags='-m' ./11_fuzz_and_escape/...", 4.5),
+        ],
+    },
+}
 
 
 def wait_for_server(url: str, timeout: int = 15) -> bool:
@@ -80,6 +173,7 @@ def record_clip(
     sandbox_rel: str,
     output_path: str,
     headless: bool = True,
+    tool_id: str = "09",
 ):
     server_proc = None
     if not wait_for_server(BASE_URL, timeout=1):
@@ -187,6 +281,17 @@ def record_clip(
             time.sleep(0.5)
             page.keyboard.press("Enter")
             time.sleep(5)
+
+        if action == "tools_demo":
+            demo = TOOLS_DEMOS[tool_id]
+            run_command_palette(page, "Notifications: Clear All Notifications")
+            time.sleep(0.5)
+            run_command_palette(page, "Terminal: Create New Terminal")
+            time.sleep(2.0)
+            run_terminal_cmd(page, "clear", wait_sec=0.8)
+            for cmd, wait_s in demo["cmds"]:
+                run_terminal_cmd(page, cmd, wait_sec=wait_s)
+            time.sleep(2.0)
 
         if action == "funnel":
             # Simula a Jose navegando el código y pasando el Embudo en el terminal integrado
@@ -307,31 +412,56 @@ def main():
     parser = argparse.ArgumentParser(description="Grabador automatizado de clips 1080p en VS Code Web (YouTube 05-post)")
     parser.add_argument(
         "--action",
-        choices=["discover", "inspect", "relative", "funnel", "mcp_live", "continue_chat", "roo_chat", "all"],
+        choices=["discover", "inspect", "relative", "funnel", "mcp_live", "continue_chat", "roo_chat", "tools_demo", "all"],
         default="funnel",
         help="Acción específica a grabar en el clip",
     )
-    parser.add_argument("--workspace", default=str(DEFAULT_WORKSPACE), help="Directorio del workspace de VS Code Web")
-    parser.add_argument("--open-file", default="duck.go", help="Archivo a abrir al inicio con Quick Open")
+    parser.add_argument("--tool", default="09", help="Herramienta de 15_golang_tools para --action tools_demo (01..11 o 'all')")
+    parser.add_argument("--workspace", default="", help="Directorio del workspace de VS Code Web")
+    parser.add_argument("--open-file", default="", help="Archivo a abrir al inicio con Quick Open")
     parser.add_argument("--sandbox", default="sandboxes/07_design_patterns/01_strategy", help="Ruta relativa del sandbox para --action funnel")
     parser.add_argument("--query", default="", help="Query para búsqueda (discover o relative)")
     parser.add_argument("--pkg", default="", help="Ruta de paquete para inspect")
     parser.add_argument("--goal", default="", help="Prompt/objetivo para inspect o continue_chat")
     parser.add_argument("--target-type", default="", help="Tipo Go para acotar la búsqueda relativa")
-    parser.add_argument("--output", default="clip_embudo_1080p.mp4", help="Nombre o ruta de salida (.mp4/.webm; relativo a 05-post/clips/)")
+    parser.add_argument("--output", default="", help="Nombre o ruta de salida (.mp4/.webm; relativo a 05-post/clips/)")
     parser.add_argument("--no-headless", action="store_true", help="Mostrar ventana de Chromium durante la grabación")
 
     args = parser.parse_args()
+
+    if args.action == "tools_demo":
+        tool_ids = sorted(TOOLS_DEMOS.keys()) if args.tool == "all" else [args.tool.zfill(2)]
+        ws = Path(args.workspace).resolve() if args.workspace else DEFAULT_TOOLS_WORKSPACE
+        for tid in tool_ids:
+            if tid not in TOOLS_DEMOS:
+                sys.exit(f"❌ --tool inválido: {tid}. Usa 01..11 o 'all'.")
+            demo = TOOLS_DEMOS[tid]
+            record_clip(
+                action="tools_demo",
+                workspace_dir=ws,
+                open_file=args.open_file or demo["file"],
+                query=args.query,
+                pkg=args.pkg,
+                goal=args.goal,
+                target_type=args.target_type,
+                sandbox_rel=args.sandbox,
+                output_path=args.output or demo["output"],
+                headless=not args.no_headless,
+                tool_id=tid,
+            )
+        return
+
+    ws = Path(args.workspace).resolve() if args.workspace else DEFAULT_WORKSPACE
     record_clip(
         action=args.action,
-        workspace_dir=Path(args.workspace).resolve(),
-        open_file=args.open_file,
+        workspace_dir=ws,
+        open_file=args.open_file or "duck.go",
         query=args.query,
         pkg=args.pkg,
         goal=args.goal,
         target_type=args.target_type,
         sandbox_rel=args.sandbox,
-        output_path=args.output,
+        output_path=args.output or "clip_embudo_1080p.mp4",
         headless=not args.no_headless,
     )
 

@@ -38,6 +38,7 @@ Todos los clips se guardan por defecto en `youtube/05-post/clips/` (si pasas una
 | `continue_chat` | **Chat de Continue.dev + `ovms-tool-proxy` (`:8001`) + MCP `go-clef-agent` en vivo** junto al código fuente (`duck.go`, etc.). | **Recomendado oficial para planos de chat + MCP con Qwen 2.5 Coder 100% local (0 MB VRAM extra).** |
 | `roo_chat` | **Chat de Roo Code + `ovms-tool-proxy` (`:8001`) + MCP `go-clef-agent` en vivo**. | Alternativa si quieres mostrar modos *Architect* / *Code* con Todo Lists. |
 | `mcp_live` | Editor con código + terminal integrado ejecutando llamadas reales JSON-RPC al MCP (`mcp_call.py`), `ruleguard`, `go test -race` y `gremlins`. | **100% determinista** para demostrar el Embudo, diagnósticos AST y `gremlins 100%` en 1 minuto exacto. |
+| `tools_demo` | **Demos 1080p de las 11 herramientas Go** en `equilibristofgo/sandbox/15_golang_tools/` (`--tool 01`..`11` o `--tool all`), abriendo el código + ejecutando rojo → verde en terminal. | **Escena 4 del vídeo** (clips cortos de 20–30 s por herramienta para insertar en el montaje). |
 | `funnel` | Editor + terminal integrado pasando `ruleguard`, `go test -race` y `gremlins unleash` sobre cualquier sandbox. | Planos cortos de verificación técnica en cualquier patrón (`01_strategy` → `12_composite`, `08_pet_clinic`, `09_online_store`). |
 | `discover` / `inspect` / `relative` / `all` | Lanza las *VS Code Tasks* de búsqueda en 3 niveles (`go_discover_package`, `go_inspect_package`, `go_search_relative_code`). | Bloque 2 del vídeo (Búsqueda en 3 Niveles). |
 
@@ -76,7 +77,18 @@ python3 /home/jose/workspace/equilibristofgo/youtube/scripts/record_vscode_clip.
   --no-headless
 ```
 
-### 4. Modo Manual (para grabar con OBS controlando el ritmo)
+### 4. Clips 1080p de las 11 Herramientas Go (`15_golang_tools/`)
+```bash
+# Grabar una herramienta concreta (01..11, p. ej. 09 = ruleguard, 10 = gremlins)
+python3 /home/jose/workspace/equilibristofgo/youtube/scripts/record_vscode_clip.py \
+  --action tools_demo --tool 09
+
+# Grabar los 11 clips 1080p en lote automáticamente (clip_tool_01..11_1080p.mp4)
+python3 /home/jose/workspace/equilibristofgo/youtube/scripts/record_vscode_clip.py \
+  --action tools_demo --tool all
+```
+
+### 5. Modo Manual (para grabar con OBS controlando el ritmo)
 ```bash
 /home/jose/workspace/equilibristofgo/youtube/scripts/start_vscode_web.sh \
   /home/jose/workspace/sandbox/golang/mpc/sandboxes/07_design_patterns/01_strategy
