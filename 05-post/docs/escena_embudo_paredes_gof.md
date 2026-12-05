@@ -109,11 +109,30 @@ Así es como un modelo local de 14B compite en arquitectura limpia con modelos d
 **Jose:**  
 "Hemos medido cada segundo y cada token con telemetría real en el servidor MCP sobre `sandboxes/08_pet_clinic/`:
 - **Resultado técnico:** 4 capas en verde (`ruleguard` hexagonal + GoF genérico, `golangci-lint`, `go vet`, `go test -race` con 16 goroutines y **`gremlins` 26/26 Killed — 100% eficacia**).
-- **En local (`Clef 9B` + `Qwen 14B` + toque `-human` en `service/`):**
+- **En local (`Clef 9B` + `Qwen 2.5 Coder 7B INT4` bajo el alias `qwen-coder-14b` + toque `-human` en `service/`):**
+  - *(Nota honesta de hardware: todos los benchmarks de los 12 patrones GoF, Pet Clinic y Online Store se ejecutaron en realidad con **`Qwen 2.5 Coder 7B INT4` (`4,2 GB`)** + **`Clef-Flash 9B Q4` (`5,7 GB`)** conviviendo dentro de los **12 GB de VRAM** de la Intel Arc B580 — lo que da todavía más mérito a los resultados.)*
   - Las 3 pasadas limpias sumaron solo **99 segundos y 12.712 tokens** (`repo/` salió en **1.237 tokens**).
-  - Contando **todos** los reintentos y rollbacks reales (donde `gremlins` cazó `totalCents < 0` vs `<= 0` y donde `Qwen 14B` tropezó con firmas cruzadas en `service/`), fueron **12 minutos 46 segundos y 140.758 tokens locales**... a **\$0.00 de API** (~0,005 € de electricidad en la Intel Arc B580).
+  - Contando **todos** los reintentos y rollbacks reales (donde `gremlins` cazó `totalCents < 0` vs `<= 0` y donde Qwen tropezó con firmas cruzadas en `service/`), fueron **12 minutos 46 segundos y 140.758 tokens locales**... a **\$0.00 de API** (~0,005 € de electricidad en la Intel Arc B580).
 - **Con un modelo frontera en la nube (tipo Gemini Pro / Neon) desde cero:**
   - Lo resolvería en **~1 minuto** (sin atascarse en el pegamento multi-paquete de `service/`), consumiendo unos **30k–50k tokens** totales, con un coste aproximado de **\$0.07 a \$0.13** por sesión completa.
+
+---
+
+### 💾 Sacándole Partido a los 12 GB de VRAM: ¿Compensa Gastar 6,8 GB en Clef-Flash?
+
+*(Tarjeta técnica 16:9 de presupuesto de VRAM en Intel Arc B580 — 12 GB totales: barra apilada comparando `7B + Clef 9B` vs `14B + Clef 9B` vs `14B solo`.)*
+
+**Jose:**  
+"Y ya que este vídeo va también de **exprimir al máximo una GPU doméstica de 12 GB**, toca ser brutalmente honestos con la ingeniería real:
+- `Qwen 2.5 Coder 7B INT4` (`4,2 GB`) + `Clef-Flash 9B` (`5,7 GB` + KV-cache ≈ `6,8 GB`) suman **~11,7 GB** → entran con calzador en 12 GB, sin margen para subir a `Qwen 14B` (`7,9 GB` + `2 GB` KV-cache = `9,9 GB`), porque `14B + Clef 9B` se va a **~16,7 GB** (imposible en 12 GB).
+- Cuando miramos el código de `orchestrator.go`, resulta que **Clef-Flash 9B solo hacía 5 micro-clasificaciones de opción múltiple** (~50–200 tokens: crear/modificar/renombrar, elegir fichero, elegir símbolo, revisar diagnósticos y decidir si faltan tests).
+- **Decisión de arquitectura y prueba empírica en 12 GB (sin filtros):**
+  - Apagamos `clef-server` y enrutamos esas 5 decisiones directamente a Qwen (`CLEF_ENDPOINT=qwen`, `max_tokens: 32`, `temperature: 0`), liberando toda la GPU para probar el **`Qwen 2.5 Coder 14B INT4` real (`7,9 GB`)** en sesiones de trabajo reales sin grabación ni Playwright (`cache_size: 1`, `max_num_seqs: 1`).
+  - **Resultado real en la Intel Arc B580 (12 GB):** el 14B dio un salto enorme en precisión (editó `duck.go` en `1-shot` limpio en 2.024 tokens), pero al encadenar tareas pesadas del día a día (`09_online_store/checkout/` seguido de `discount/`) saltó **`[GPU] clFinish, error code: -5 CL_OUT_OF_RESOURCES`** en OpenVINO OpenCL incluso con solo el 12,7% de la caché de 1 GB usada.
+  - **Stack ganador oficial para el día a día en 12 GB:** **`Qwen 2.5 Coder 7B INT4` solo (`4,2 GB`, `CLEF_ENDPOINT=qwen`)**. Deja **~6–7 GB de VRAM libres** para sesiones largas en Continue sin un solo cuelgue... y hace **todavía más impactante** el resultado del vídeo: todo lo que habéis visto (12 patrones GoF, Pet Clinic y Online Store al 100% en `gremlins` y `-race`) lo resuelve un **7B INT4 local** gracias al Embudo.
+- Y si queremos una capa extra de evaluación de calidad de llamadas MCP sin tocar la VRAM, añadimos en nuestro proxy Go (`ovms-tool-proxy`) un **validador determinista de esquema/argumentos (`0 ms`, `0 MB VRAM`)** + hook opcional para un juez ultraligero en CPU tipo **Ranger-Mini 0.6B** (~400 MB RAM, **0 MB VRAM**)."
+
+---
 
 *(Tarjeta de gráfica en pantalla: **Curva de Contexto Quirúrgico vs. Gasto Real** en `service/clinic.go`, frente a `15,353 bytes` del repo completo.)*
 
