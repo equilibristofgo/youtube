@@ -215,6 +215,8 @@ def record_clip(
                 "--start-maximized",
             ],
         )
+        rec_start = time.time()
+        trim_start_sec = 0.0
         page = context.pages[0] if context.pages else context.new_page()
 
         target_url = f"{BASE_URL}?folder={workspace_dir}"
@@ -324,6 +326,8 @@ def record_clip(
                 run_command_palette(page, "Terminal: Focus Terminal")
             time.sleep(0.8)
             run_terminal_cmd(page, "clear", wait_sec=0.8)
+            # Marcar el inicio útil del clip justo tras la limpieza (para recortar el arranque con ffmpeg -ss)
+            trim_start_sec = max(0.0, time.time() - rec_start - 0.3)
             for cmd, wait_s in demo["cmds"]:
                 run_terminal_cmd(page, cmd, wait_sec=wait_s)
             time.sleep(2.5)
@@ -425,13 +429,17 @@ def record_clip(
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     if out_path.suffix.lower() == ".mp4":
-        print(f"🔄 Convirtiendo a MP4 con ffmpeg ({out_path.name})...")
+        print(f"🔄 Convirtiendo a MP4 con ffmpeg ({out_path.name}, trim_start={trim_start_sec:.1f}s)...")
+        ff_cmd = ["ffmpeg", "-y"]
+        if trim_start_sec > 0.5:
+            ff_cmd += ["-ss", f"{trim_start_sec:.2f}"]
+        ff_cmd += [
+            "-i", str(raw_video),
+            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-preset", "fast", str(out_path),
+        ]
         subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", str(raw_video),
-                "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                "-preset", "fast", str(out_path),
-            ],
+            ff_cmd,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             check=True,
