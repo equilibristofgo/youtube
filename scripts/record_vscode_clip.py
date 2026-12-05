@@ -234,9 +234,24 @@ def record_clip(
         except Exception:
             pass
 
-        # Cerrar barra lateral secundaria (Copilot Chat) para una toma limpia 1080p
-        run_command_palette(page, "View: Close Secondary Side Bar")
-        time.sleep(0.6)
+        # Cerrar barra lateral secundaria (Copilot Chat) de forma determinista
+        try:
+            close_aux = page.locator('.part.auxiliarybar .codicon-close, .part.auxiliarybar [aria-label*="Close"]').first
+            if close_aux.is_visible(timeout=1500):
+                close_aux.click()
+                time.sleep(0.5)
+        except Exception:
+            run_command_palette(page, "View: Close Secondary Side Bar")
+            time.sleep(0.5)
+
+        if action == "tools_demo":
+            # Ventana 100% limpia: cerrar pestañas previas y barra izquierda para máxima legibilidad
+            run_command_palette(page, "View: Close All Editors")
+            time.sleep(0.4)
+            run_command_palette(page, "View: Close Primary Side Bar")
+            time.sleep(0.4)
+            run_command_palette(page, "Notifications: Clear All Notifications")
+            time.sleep(0.4)
 
         if open_file:
             open_file_quick(page, open_file)
@@ -284,14 +299,34 @@ def record_clip(
 
         if action == "tools_demo":
             demo = TOOLS_DEMOS[tool_id]
-            run_command_palette(page, "Notifications: Clear All Notifications")
-            time.sleep(0.5)
             run_command_palette(page, "Terminal: Create New Terminal")
-            time.sleep(2.0)
+            time.sleep(2.5)
+            # Ampliar la consola inferior (~55% de la altura 1080p) arrastrando el sash horizontal del panel
+            try:
+                panel = page.locator(".part.panel").first
+                box = panel.bounding_box()
+                if box and box["y"] > 500:
+                    sash_x = box["x"] + box["width"] / 2
+                    sash_y = box["y"]
+                    page.mouse.move(sash_x, sash_y)
+                    time.sleep(0.2)
+                    page.mouse.down()
+                    page.mouse.move(sash_x, 450, steps=15)
+                    time.sleep(0.2)
+                    page.mouse.up()
+                    time.sleep(0.6)
+            except Exception:
+                pass
+            # Garantizar foco real en el lienzo xterm del terminal antes de teclear
+            try:
+                page.locator(".xterm-screen").first.click()
+            except Exception:
+                run_command_palette(page, "Terminal: Focus Terminal")
+            time.sleep(0.8)
             run_terminal_cmd(page, "clear", wait_sec=0.8)
             for cmd, wait_s in demo["cmds"]:
                 run_terminal_cmd(page, cmd, wait_sec=wait_s)
-            time.sleep(2.0)
+            time.sleep(2.5)
 
         if action == "funnel":
             # Simula a Jose navegando el código y pasando el Embudo en el terminal integrado
