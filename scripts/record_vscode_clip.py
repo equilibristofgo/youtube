@@ -319,6 +319,14 @@ def record_clip(
                     time.sleep(0.6)
             except Exception:
                 pass
+            # Segundo cierre del panel derecho (Copilot) por si se abrió tarde al cargar VS Code Web
+            try:
+                close_aux = page.locator('.part.auxiliarybar .codicon-close, .part.auxiliarybar [aria-label*="Close"]').first
+                if close_aux.is_visible(timeout=800):
+                    close_aux.click()
+                    time.sleep(0.4)
+            except Exception:
+                pass
             # Garantizar foco real en el lienzo xterm del terminal antes de teclear
             try:
                 page.locator(".xterm-screen").first.click()
