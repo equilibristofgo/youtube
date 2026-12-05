@@ -27,9 +27,9 @@
 * **Contenido:**
   1. ¿Por qué fallan Cursor, Devin y Claude Engineer en proyectos serios? La trampa de la fuerza bruta y el reescrito masivo de archivos.
   2. La división cognitiva de Daniel Kahneman:
-     - **Sistema 1:** `Clef-Flash` (9B local en Vulkan / llama.cpp) para decisiones rápidas de enrutamiento en <100ms.
-     - **Sistema 2:** `Qwen-Coder` (14B int4 en Intel Arc B580) para parches quirúrgicos mínimos (Search-Replace diffs).
-     - **Context Provider:** Go nativo (`gopls`, `go/types`, AST, SSA).
+     - **Sistema 1 (opcional):** `Clef-Flash` (9B en Vulkan) o enrutamiento directo por Qwen (`CLEF_ENDPOINT=qwen`) para liberar 6,8 GB de VRAM en GPUs de 12 GB.
+     - **Sistema 2:** `Qwen 2.5 Coder 7B INT4` (`4,2 GB` en Intel Arc B580 bajo OpenVINO — stack ganador estable en 12 GB tras comprobar `CL_OUT_OF_RESOURCES` del 14B en sesiones encadenadas).
+     - **Context Provider & 11 Herramientas Go:** catálogo ejecutable en `equilibristofgo/sandbox/15_golang_tools/` (`gopls`, `go/parser`+`go/types`, `goimports`, `go vet`, `nilness`, `fieldalignment`, `-race`+leaks, `dlv`, `golangci-lint`+`ruleguard`, `gremlins`, `fuzz`+`-gcflags="-m"`).
 * **Intervención Jarvis (Orbe):** "¿Por qué no dejar que un modelo frontera como Claude 3.5 Sonnet lea todo el repositorio y decida él solo?" -> Jose rebate con latencia, coste de tokens y alucinaciones de imports.
 
 ---
@@ -64,8 +64,9 @@
   - **Delve dlv rpc2:** Breakpoint efímero no bloqueante ante fallos en tests: captura del call stack y variables locales inyectadas en el prompt de reparación.
 * **Escena 3.3 | El Modo "LLM Humano" (12:30 - 13:30):**
   - Demostración de `./bin/go-clef-agent -human`: el agente prepara el contexto exacto en `.clef_human_prompt.md`, el desarrollador escribe 2-3 líneas en VS Code Web y el pipeline valida y hace commit transaccional. Coste: **0 tokens de inferencia generativa**.
-* **Escena 3.4 | El Embudo y las Paredes: Enseñando Patrones GoF a un 14B con `ruleguard` + `gremlins` (13:30 - 16:00):**
-  - *Slide previa (IDE → MCP local):* por qué `go-clef-agent -serve-mcp` funciona en cualquier cliente MCP y por qué usamos **Roo Code** (XML `<use_mcp_tool>`, 100% compatible con OVMS/Qwen local) frente a **Continue.dev** (que depende de `tool_calls` nativos OpenAI en el servidor).
+* **Escena 3.4 | El Embudo y las Paredes: Enseñando Patrones GoF a un 7B con `ruleguard` + `gremlins` (13:30 - 16:00):**
+  - *Slide previa (IDE → MCP local):* `go-clef-agent -serve-mcp` conectado a **Continue.dev** (con barra lateral ensanchada `~740px` y `capabilities: [tool_use]`) gracias a nuestro proxy Go **`ovms-tool-proxy` (`:8001`, 0 MB VRAM extra + validador determinista de esquema MCP)**, con Roo Code como alternativa secundaria.
+  - *Demos individuales de las 11 herramientas Go:* [equilibristofgo/sandbox/15_golang_tools/](file:///home/jose/workspace/equilibristofgo/sandbox/15_golang_tools/README.md) (cada carpeta con ejemplo rojo → verde y su guion de clip de 20–30 s).
   - *Principio Zero-Token until Violated:* en lugar de meter 200 líneas de arquitectura en el system prompt, las reglas viven en `.clef/*.go` (`ruleguard`) y `.golangci.yml` a **0 tokens** hasta que Qwen las viola.
   - *Demo real en 3 actos sobre `sandboxes/07_design_patterns/` (basado en Head First Design Patterns):*
     1. **Strategy (*SimUDuck*):** Qwen genera `switch d.Kind` (`23.86s`, compila y pasa tests). El humano inyecta `noSwitchOnDuckKind` vía MCP `go_add_style_rule` (`0.16s`). `ruleguard` intercepta las líneas 16 y 28 y Qwen refactoriza a `FlyBehavior`/`QuackBehavior` idiomáticos en Go (`54.06s`). `gremlins` detecta 3 mutantes `NOT COVERED` en un `strings.Split` peligroso de `Display()` → blindaje final a **100% Test Efficacy (4/4 Killed)**.
@@ -96,5 +97,9 @@
 * **Contenido:**
   - Repaso de la visión: los agentes de código del futuro serán híbridos, con el compilador actuando como copiloto supervisor de la IA.
   - Enlaces al repositorio `sandbox/golang/mpc`, sandboxes listos para clonar y ejecutar.
+  - **Ganchos hacia la Parte 2 (`06-post`):** dejar caer brevemente las preguntas que abriremos en el próximo episodio (sin desviar el foco de las herramientas Go de este vídeo):
+    1. *¿Compensa gastar 6,8 GB de una GPU de 12 GB en Clef-Flash o es mejor dejarlo opcional y exprimir Qwen 14B tuneado?*
+    2. *¿Qué pasa cuando llevas este embudo a un repo Go con 5 años de código legacy y 200 errores de golpe? (Baseline que solo encoge + minería de convenciones desde Git).*
+    3. *Experimento A/B en vivo: Zero-Token vs. pasar las reglas de `ruleguard` como contexto al LLM.*
   - Llamada a la acción (suscripción, comentarios en el blog y feedback de la comunidad).
 

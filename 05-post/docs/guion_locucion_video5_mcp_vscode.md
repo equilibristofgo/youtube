@@ -61,13 +61,13 @@ Y para demostrarlo, hoy os traemos el proyecto `sandbox/golang/mpc`: un Agente N
 **Jose:**  
 "La arquitectura de nuestro agente se basa en la teoría de procesos duales de Daniel Kahneman: pensar rápido y pensar despacio.
 
-Por un lado tenemos el **Sistema 1**: un modelo ligero y ultra-rápido, `Clef-Flash` de 9 billones de parámetros, corriendo en local sobre Vulkan con `llama.cpp`. En menos de 100 milisegundos y con un coste despreciable, este modelo clasifica la intención del programador: ¿necesita tests? ¿es una refactorización de renombrado? ¿requiere buscar librerías externas?
+Por un lado tenemos el **Sistema 1 (enrutamiento)**: en nuestras primeras pruebas usamos `Clef-Flash` (9B en Vulkan con `llama.cpp`) para clasificar en menos de 100 ms si la tarea crea, modifica o renombra código. Pero como este vídeo también va de **exprimir una GPU doméstica de 12 GB (Intel Arc B580)**, medimos el coste real en VRAM: `Clef 9B` consume ~6,8 GB solo para 5 micro-decisiones. Por eso en el código dejamos `Clef` opcional (`CLEF_ENDPOINT=qwen`) y comprobamos también qué pasa si apagamos Clef para subir a `Qwen 14B` vs. quedarnos con **`Qwen 2.5 Coder 7B INT4` solo (`4,2 GB`)**, dejando ~6–7 GB de VRAM libres y cero `CL_OUT_OF_RESOURCES` en el día a día.
 
-Por otro lado, tenemos el **Context Provider**: el servidor de lenguaje oficial de Go, `gopls`, que nos dice de forma matemática y exacta qué símbolos existen, dónde se usan y qué archivos se verán afectados. Cero tokens gastados.
+Por otro lado, tenemos el **Context Provider**: el servidor de lenguaje oficial de Go, `gopls`, más el AST nativo (`go/parser`, `go/types`), que nos dicen de forma matemática qué símbolos existen, dónde se usan y qué contratos exportan los paquetes hermanos. Cero tokens gastados.
 
-Y solo cuando el contexto está quirúrgicamente delimitado, entra en acción el **Sistema 2**: `Qwen-Coder` de 14 billones de parámetros en nuestra GPU Intel Arc B580 bajo OpenVINO. Pero no reescribe archivos enteros: genera bloques mínimos de reemplazo, tolerantes a variaciones de espacios en blanco.
+Y solo cuando el contexto está quirúrgicamente delimitado, entra en acción el **Sistema 2**: **`Qwen 2.5 Coder 7B INT4`** en nuestra Intel Arc B580 bajo OpenVINO (conectado a **Continue.dev** mediante nuestro micro-proxy Go `ovms-tool-proxy` de 0 MB VRAM + evaluador determinista de llamadas MCP). No reescribe repositorios a ciegas: aplica parches quirúrgicos tolerantes a espacios en blanco y, si el modelo devuelve un snippet suelto sin `package`, `patch.go` lo añade limpiamente sin machacar el archivo.
 
-Y antes de dar por bueno cualquier cambio, una batería implacable de guardarraíles analiza el código."
+Y antes de dar por bueno cualquier cambio, una batería implacable de **11 herramientas deterministas de Go** analiza el código."
 
 ---
 
@@ -96,19 +96,36 @@ Y para adaptar el cambio a la estructura existente del proyecto, la herramienta 
 
 ---
 
-## 🛡️ ESCENA 4: LOS GUARDARRAÍLES Y EL MODO "LLM HUMANO"
-*(Pantalla dividida: Terminal en VS Code Web y diagrama de guardarraíles activándose secuencialmente.)*
+## 🛡️ ESCENA 4: LAS 11 HERRAMIENTAS GO DEL EMBUDO (`15_golang_tools`) Y EL MODO `-human`
+*(Pantalla dividida: Terminal en VS Code Web ejecutando clips cortos rojo → verde de `equilibristofgo/sandbox/15_golang_tools/` — cada carpeta incluye su propio mini-guion de 20–30 s — y diagrama de guardarraíles activándose secuencialmente.)*
 
 **Jose:**  
-"Una vez que el código es generado, no confiamos a ciegas. El agente activa una cadena de verificación determinista:
+"Antes de ver el servidor MCP trabajando en piloto automático, quiero detenerme en **el verdadero secreto de por qué un 7B local puede competir con modelos gigantes en Go**: el ecosistema determinista del propio lenguaje. Hemos preparado 11 demos autocontenidas en `equilibristofgo/sandbox/15_golang_tools/` para que podáis probar cada herramienta en 10 segundos y entender qué papel cumple dentro del MCP:
 
-1. **Satisfacción de Interfaces:** Si el cambio modificó una interfaz, el compilador mediante `go/types.MissingMethod` detecta qué método falta y genera el stub de la firma en 0 tokens.
-2. **SSA Nilness:** Mediante el análisis de asignación estática única, rastreamos el flujo de ejecución antes de lanzar los tests. Si existe la posibilidad matemática de desreferenciar un puntero nulo, el parche se rechaza de inmediato.
-3. **Fieldalignment:** Comprobamos que el padding en memoria de 64 bits esté optimizado.
-4. **Detector de Fugas de Goroutines y Race Detector:** Ejecutamos `go test -race`. Si dos goroutines colisionan en memoria, el agente guía la corrección hacia primitivas seguras como `sync/atomic`.
-5. **Delve Runtime Snapshots:** Si un test unitario falla, Delve inyecta un breakpoint efímero de un solo disparo en la línea del error, extrayendo las variables locales en tiempo de ejecución para explicárselas a Qwen-Coder.
+1. **`01_gopls_lsp`:** referencias exactas y `gopls rename` sobre el AST a **0 tokens**.
+2. **`02_go_ast_types`:** compresión de paquetes hermanos (`/* body omitted */`) y `go/types.MissingMethod` para generar firmas faltantes a **0 tokens**.
+3. **`03_goimports`:** limpieza automática de imports huérfanos/faltantes y `gofmt` tras cada parche en `patch.go`.
+4. **`04_go_vet`:** caza defectos que sí compilan (`copylocks` al pasar un `sync.Mutex` por valor, `lostcancel`).
+5. **`05_ssa_nilness`:** análisis SSA estático que demuestra desreferencias a `nil` antes de correr los tests.
+6. **`06_fieldalignment`:** auditoría de *padding* en structs de 64 bits (`24B → 16B`, -33% RAM).
+7. **`07_race_leaks`:** `go test -race` + verificación de `runtime.NumGoroutine()` contra fugas.
+8. **`08_delve_dlv`:** snapshots efímeros vía `dlv rpc2` (`go_debug_snapshot`) que capturan variables locales (`discount = 0`) en un fallo lógico.
+9. **`09_golangci_ruleguard`:** **El Embudo y las Paredes** — reglas AST dinámicas `.clef/*.go` a 0 tokens hasta que el modelo viola un patrón.
+10. **`10_gremlins_mutation`:** *mutation testing* que caza tests "de mentira" mutando `m.Count--` a `m.Count++` en 120 ms.
+11. **`11_fuzz_and_escape`:** `go test -fuzz` (2,5 millones de ejecuciones en 2 s) y `-gcflags="-m"` para detectar escapes al heap.
 
-Y si no queremos consumir ni un solo vatio de GPU, tenemos el flag `-human`. El agente nos prepara el archivo de prompt con todos los contratos de AST, nosotros escribimos las dos líneas en VS Code Web, y el agente se encarga de pasar los tests, aplicar `goimports` y sellar el commit de Git automáticamente."
+Y si no queremos consumir ni un solo vatio de GPU, tenemos el flag `-human`: el agente prepara el contexto quirúrgico en `.clef_human_prompt.md`, nosotros editamos 2–3 líneas en VS Code Web y el Embudo valida, formatea y sella el commit automáticamente.
+
+---
+
+## 🧱 ESCENA 4B: EL EMBUDO EN ACCIÓN — CONTINUE.DEV + 12 PATRONES GOF + ESCALADO REAL
+*(Guion detallado completo en [escena_embudo_paredes_gof.md](./escena_embudo_paredes_gof.md). Entra slide de Continue.dev + `ovms-tool-proxy` en `:8001` y clips 1080p en VS Code Web.)*
+
+**Jose:**  
+"Con esas 11 herramientas conectadas a **Continue.dev** mediante `go-clef-agent -serve-mcp` y nuestro proxy Go `ovms-tool-proxy` (0 MB de VRAM extra + validador determinista de argumentos MCP), sometimos a **`Qwen 2.5 Coder 7B INT4`** a tres pruebas de fuego reales:
+- **12/12 patrones de *Head First Design Patterns*** (`01_strategy` a `12_composite`) + pack genérico `.clef/gof_generic.go` con **0 falsos positivos**.
+- **Pet Clinic (`08_pet_clinic/`, 4 paquetes):** `gremlins` **26/26 (100%)** y la curva de contexto quirúrgico bajando de **52.410 → 4.088 tokens (-92,2%)**.
+- **Online Store (`09_online_store/`, 6 paquetes, 20 compradores concurrentes `-race`):** **-27,1% menos tokens brutos siendo un 50% más grande**, a **\$0.00 de API** frente a ~\$0.10–\$0.18 en un modelo frontera en la nube."
 
 ---
 
@@ -127,14 +144,14 @@ Y si no queremos consumir ni un solo vatio de GPU, tenemos el flag `-human`. El 
 **Jose:**  
 "Es un riesgo real, y por eso hemos implementado tres salvaguardas:
 Primero, nuestro parser de parches en `patch.go` tolera variaciones de espacios en blanco y tabs típicas de los modelos pequeños.
-Segundo, hay un límite estricto de reintentos.
+Segundo, hay un límite estricto de reintentos y un **Stagnation Breaker** que corta tras 2 rondas con el mismo error idéntico para no quemar tokens.
 Y tercero, la transacción Git: antes de tocar nada se hace un stash automático. Si tras los intentos el código no compila o no pasa los tests al 100%, el agente hace un rollback limpio y te devuelve el workspace intacto. Nunca dejamos un repositorio en estado roto."
 
 **Jarvis:**  
 "Una última cuestión: ¿por qué elegir VS Code Web sobre un navegador en lugar del entorno de escritorio tradicional para vuestras grabaciones y flujos de trabajo?"
 
 **Jose:**  
-"Por puro determinismo y desacoplamiento. Al correr sobre `code serve-web`, podemos automatizar la navegación con Playwright en resolución exacta de 1080p, sin depender del gestor de ventanas del sistema operativo, permitiendo generar demostraciones automáticas con un solo comando en `record_clip.py`."
+"Por puro determinismo y desacoplamiento. Al correr sobre `code serve-web`, podemos automatizar la navegación con Playwright en resolución exacta de 1080p, sin depender del gestor de ventanas del sistema operativo, permitiendo generar demostraciones automáticas con un solo comando en `record_vscode_clip.py`."
 
 ---
 
@@ -142,9 +159,14 @@ Y tercero, la transacción Git: antes de tocar nada se hace un stash automático
 *(Plano frontal de Jose. Aparecen tarjetas con el enlace al repositorio y al blog.)*
 
 **Jose:**  
-"En resumen, amigos: los modelos de lenguaje son extraordinarios para razonar sobre intenciones, pero pésimos compiladores. El secreto de los agentes de software maduros no está en hacer ventanas de contexto de un millón de tokens, sino en rodear a los modelos pequeños de herramientas deterministas que hagan el trabajo pesado.
+"En resumen, amigos: los modelos de lenguaje son extraordinarios para razonar sobre intenciones, pero pésimos compiladores. El secreto de los agentes de software maduros no está en hacer ventanas de contexto de un millón de tokens, sino en rodear a un **7B local** de **11 herramientas deterministas de Go** que hagan el trabajo pesado.
 
-Tenéis todo el código disponible en el repositorio de GitHub en `sandbox/golang/mpc`, con cinco sandboxes listos para probar, los scripts para lanzar VS Code Web y la herramienta de grabación automática.
+Tenéis todo el código disponible en GitHub:
+- El agente MCP y los **9 sandboxes** (incluidos los 12 patrones GoF, Pet Clinic y Online Store) en `sandbox/golang/mpc`.
+- Las **11 demos autocontenidas** (una por herramienta, listas para ejecutar rojo → verde) en `equilibristofgo/sandbox/15_golang_tools`.
+- Y la guía + scripts de grabación en VS Code Web (`record_vscode_clip.py`).
+
+Y en el próximo episodio (`06-post`) abriremos la Parte 2: cómo exprimir aún más una GPU de 12 GB con `llama.cpp`/Vulkan, evaluadores ligeros en CPU como **Ranger-Mini 0.6B** y benchmarks comparados.
 
 Si os ha gustado este enfoque neuro-simbólico, dejad un buen like, suscribíos al canal, y pasaos por el blog en equilibristofgo.github.io para leer el artículo técnico en detalle.
 
