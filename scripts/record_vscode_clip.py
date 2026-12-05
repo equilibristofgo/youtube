@@ -379,11 +379,13 @@ def record_clip(
             time.sleep(95.0)
 
         if action == "continue_chat":
-            # Limpia notificaciones y cierra la barra secundaria derecha (Copilot) para una toma limpia
+            # Limpia notificaciones, pestañas extra y cierra la barra secundaria derecha (Copilot)
             run_command_palette(page, "Notifications: Clear All Notifications")
-            time.sleep(0.5)
-            run_command_palette(page, "View: Close Secondary Side Bar")
-            time.sleep(0.5)
+            time.sleep(0.4)
+            run_command_palette(page, "View: Close All Editors")
+            time.sleep(0.4)
+            if open_file:
+                open_file_quick(page, open_file)
             # Abre el panel de Continue en la barra lateral izquierda y arranca una sesión limpia
             run_command_palette(page, "Continue: New Session")
             time.sleep(3.5)
@@ -405,19 +407,30 @@ def record_clip(
             except Exception:
                 pass
 
+            # Segundo cierre del panel derecho (Copilot) por si se abrió tarde
+            try:
+                close_aux = page.locator('.part.auxiliarybar .codicon-close, .part.auxiliarybar [aria-label*="Close"]').first
+                if close_aux.is_visible(timeout=800):
+                    close_aux.click()
+                    time.sleep(0.4)
+            except Exception:
+                pass
+
             # Clic directo en el input de Continue para garantizar el foco tras mover el divisor
             page.mouse.click(260, 120)
-            time.sleep(0.8)
-            prompt = goal or "Usa la herramienta MCP implement_go_feature con goal: Add NewJetDuck(name string) *Duck in duck.go (keep package simuduck) using FlyRocketPowered and QuackSound"
+            time.sleep(0.6)
+            # Marcar el inicio útil del clip justo cuando la ventana ya está 100% limpia y lista
+            trim_start_sec = max(0.0, time.time() - rec_start - 0.3)
+            prompt = goal or "Usa la herramienta MCP gojig implement_go_feature con goal: Implement Duck with Strategy pattern in duck.go"
             type_slow(page, prompt, delay_ms=40)
             time.sleep(0.8)
             page.keyboard.press("Enter")
 
             # Bucle de auto-aprobación (Ctrl+Enter) cuando Continue pide confirmar la llamada a herramienta MCP/Agent
-            for _ in range(14):
-                time.sleep(5.0)
+            for _ in range(11):
+                time.sleep(4.5)
                 page.keyboard.press("Control+Enter")
-            time.sleep(6.0)
+            time.sleep(5.0)
 
         time.sleep(2)
         context.close()
