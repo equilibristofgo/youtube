@@ -101,8 +101,9 @@ const steps: XrayStep[] = [
   },
 ]
 
-const STEP_DURATION = 4.0
-const TOTAL_DURATION = steps.length * STEP_DURATION
+const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
+const TOTAL_DURATION = Math.max(21, Number(params?.get('dur') || 28))
+const STEP_DURATION = TOTAL_DURATION / steps.length
 
 const elapsed = ref(0)
 let rafId = 0

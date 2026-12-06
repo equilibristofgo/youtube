@@ -11,12 +11,16 @@ interface Station {
   triggerSec: number
 }
 
+const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
+const totalDur = Math.max(12, Number(params?.get('dur') || 16))
+const scale = totalDur / 16.0
+
 const stations: Station[] = [
-  { id: 1, label: 'gopls + AST', sub: 'LSP · Types', comic: '¡ZAS! 0 TOKENS', color: '#38bdf8', x: 245, triggerSec: 2.8 },
-  { id: 2, label: 'goimports + vet', sub: 'Formato · Locks', comic: '¡CLEAN! IMPORTS', color: '#22d3ee', x: 395, triggerSec: 5.0 },
-  { id: 3, label: 'nilness + -race', sub: 'SSA · Concurrencia', comic: '¡ZAP! RACE CAZADA', color: '#fb923c', x: 545, triggerSec: 7.2 },
-  { id: 4, label: 'ruleguard', sub: 'Paredes .clef', comic: '¡WALL! STRATEGY', color: '#e879f9', x: 695, triggerSec: 9.4 },
-  { id: 5, label: 'gremlins', sub: 'Mutation Test', comic: '¡POW! 100% KILLED', color: '#4ade80', x: 845, triggerSec: 11.6 },
+  { id: 1, label: 'gopls + AST', sub: 'LSP · Types', comic: '¡ZAS! 0 TOKENS', color: '#38bdf8', x: 245, triggerSec: 2.4 * scale },
+  { id: 2, label: 'goimports + vet', sub: 'Formato · Locks', comic: '¡CLEAN! IMPORTS', color: '#22d3ee', x: 395, triggerSec: 4.8 * scale },
+  { id: 3, label: 'nilness + -race', sub: 'SSA · Concurrencia', comic: '¡ZAP! RACE CAZADA', color: '#fb923c', x: 545, triggerSec: 7.2 * scale },
+  { id: 4, label: 'ruleguard', sub: 'Paredes .clef', comic: '¡WALL! STRATEGY', color: '#e879f9', x: 695, triggerSec: 9.6 * scale },
+  { id: 5, label: 'gremlins', sub: 'Mutation Test', comic: '¡POW! 100% KILLED', color: '#4ade80', x: 845, triggerSec: 12.0 * scale },
 ]
 
 const elapsed = ref(0)
@@ -25,7 +29,7 @@ let startTs = 0
 
 function tick(ts: number) {
   if (!startTs) startTs = ts
-  const sec = ((ts - startTs) / 1000) % 16.0
+  const sec = ((ts - startTs) / 1000) % totalDur
   elapsed.value = sec
   rafId = requestAnimationFrame(tick)
 }
@@ -39,8 +43,9 @@ onUnmounted(() => {
 })
 
 function boxX() {
-  const t = Math.min(elapsed.value, 14.2)
-  return 68 + (t / 14.2) * 860
+  const travel = totalDur * 0.90
+  const t = Math.min(elapsed.value, travel)
+  return 68 + (t / travel) * 860
 }
 
 function isPassed(st: Station) {
@@ -48,11 +53,11 @@ function isPassed(st: Station) {
 }
 
 function isActive(st: Station) {
-  return elapsed.value >= st.triggerSec && elapsed.value < st.triggerSec + 2.1
+  return elapsed.value >= st.triggerSec && elapsed.value < st.triggerSec + (2.3 * scale)
 }
 
 function isFinished() {
-  return elapsed.value >= 13.0
+  return elapsed.value >= totalDur * 0.84
 }
 </script>
 

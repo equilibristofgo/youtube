@@ -62,3 +62,114 @@ transition: slide-left
 
 <DuckXrayZoom />
 
+---
+transition: slide-left
+---
+
+<div class="slide-kicker">TRÁFICO REAL CAPTURADO 1 / 2 · CONTINUE.DEV ↔ OVMS-TOOL-PROXY (:8001)</div>
+
+# De JSON Crudo de Qwen 7B a `tool_call` Validada (0 MB VRAM)
+
+<div class="grid grid-cols-2 gap-5 mt-5">
+  <div class="rounded-xl border border-amber-400/50 bg-slate-950/90 p-5">
+    <div class="text-xs font-bold tracking-widest text-amber-400 mb-3">1. RESPUESTA CRUDA DE qwen2.5-coder:7b (OVMS :8000)</div>
+
+```json
+{
+  "name": "gojig_implement_go_feature",
+  "arguments": {
+    "goal": "Implement Duck with Strategy pattern",
+    "target": "duck.go -> duck_test.go",
+    "symbols": [
+      "FlyBehavior", "QuackBehavior",
+      "Display", "SetFlyBehavior", "NewTurboDuck"
+    ]
+  }
+}
+```
+
+  </div>
+  <div class="rounded-xl border border-emerald-400/60 bg-slate-950/90 p-5">
+    <div class="text-xs font-bold tracking-widest text-emerald-400 mb-3">2. PROMOCIÓN + EVALUACIÓN EN ovms-tool-proxy (:8001)</div>
+
+```json
+{
+  "model": "qwen2.5-coder:7b",
+  "tools_count": 28,
+  "status": 200,
+  "promoted_tool": "gojig_implement_go_feature",
+  "eval_ok": true,
+  "eval_reason": "ok"
+}
+```
+
+  </div>
+</div>
+
+<div class="mt-5 rounded-xl border border-cyan-500/30 bg-slate-900/70 px-5 py-3 text-sm text-slate-200 flex items-center justify-between">
+  <span><strong class="text-amber-300">Problema:</strong> los modelos locales 7B suelen devolver la tool como texto plano en <code>content</code>.</span>
+  <span><strong class="text-emerald-300">Solución Go:</strong> el proxy la promociona a <code>tool_calls</code> y valida el schema en CPU.</span>
+</div>
+
+<div class="deck-footer">
+  <span>TRAZA REAL: /tmp/gojig_proxy_trace.jsonl · 0 MB VRAM EXTRA</span>
+  <span>ORQUESTACIÓN TRANSPARENTE EN PUERTO :8001</span>
+</div>
+
+---
+transition: slide-left
+---
+
+<div class="slide-kicker">TRÁFICO REAL CAPTURADO 2 / 2 · CONTINUE.DEV ↔ BINARIO gojig MCP (STDIO)</div>
+
+# El Contrato MCP: 1 Línea Entra, 50 Líneas Verificadas Salen
+
+<div class="grid grid-cols-2 gap-5 mt-5">
+  <div class="rounded-xl border border-sky-400/60 bg-slate-950/90 p-5">
+    <div class="text-xs font-bold tracking-widest text-sky-400 mb-3"><<< PETICIÓN JSON-RPC 2.0 (Continue → gojig)</div>
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "implement_go_feature",
+    "arguments": {
+      "goal": "Implement Duck Strategy (duck.go)"
+    }
+  }
+}
+```
+
+  </div>
+  <div class="rounded-xl border border-emerald-400/70 bg-slate-950/90 p-5">
+    <div class="text-xs font-bold tracking-widest text-emerald-400 mb-3">>>> RESPUESTA JSON-RPC 2.0 (gojig → Continue)</div>
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "isError": false,
+    "content": [{
+      "type": "text",
+      "text": "OK: verified (gopls + vet + tests)"
+    }]
+  }
+}
+```
+
+  </div>
+</div>
+
+<div class="mt-5 rounded-xl border border-emerald-500/30 bg-slate-900/70 px-5 py-3 text-sm text-slate-200 flex items-center justify-between">
+  <span><strong class="text-sky-300">Entrada:</strong> 1 petición JSON-RPC por stdio con la intención de negocio.</span>
+  <span><strong class="text-emerald-300">Salida:</strong> 50 líneas de Go idiomático verificadas por el embudo determinista.</span>
+</div>
+
+<div class="deck-footer">
+  <span>TRAZA REAL: /tmp/gojig_mcp_wire.log · BINARIO: equilibristofgo/gojig/bin/gojig</span>
+  <span>EL LLM Y EL IDE SON INTERCAMBIABLES · EL EMBUDO ES PERMANENTE</span>
+</div>
+
