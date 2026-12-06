@@ -1,0 +1,27 @@
+# Tema: Editorial Warm (fondo papel cálido, titulares con serifa y terracota)
+name: "editorial_warm"
+
+fonts:
+  heading: "Liberation Serif"
+  sans: "Liberation Sans"
+  mono: "DejaVu Sans Mono"
+
+geometry:
+  card_radius: 0.06
+  pill_radius: 0.06
+  border_pt: 1.0
+  top_accent_bar: false
+  bullet_symbol: "• "
+
+colors:
+  bg: "#FAF7F2"
+  surface: "#FFFFFF"
+  surface_alt: "#F2ECE1"
+  border: "#DDD3C3"
+  text: "#1F1D1A"
+  muted: "#5C564E"
+  accent: "#C84B31"
+  secondary: "#2D6A4F"
+  warning: "#B45309"
+  purple: "#6D4C7D"
+

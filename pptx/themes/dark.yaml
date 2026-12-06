@@ -1,0 +1,43 @@
+# Tema: Dark Tech (por defecto)
+name: "dark"
+
+fonts:
+  heading: "Liberation Sans"
+  sans: "Liberation Sans"
+  mono: "DejaVu Sans Mono"
+
+geometry:
+  card_radius: 0.11
+  pill_radius: 0.08
+  border_pt: 1.0
+  top_accent_bar: true
+  bullet_symbol: "▸ "
+
+colors:
+  bg: "#0D1117"
+  surface: "#161B22"
+  surface_alt: "#1F2630"
+  border: "#30363D"
+  text: "#E6EDF3"
+  muted: "#8B949E"
+  accent: "#00ADD8"
+  secondary: "#10B981"
+  warning: "#F59E0B"
+  purple: "#A855F7"
+  # Opcionales (si se omiten, el motor los calcula mezclando con `bg`):
+  accent_soft: "#0E2A38"
+  secondary_soft: "#0D2B24"
+  warning_soft: "#2D210E"
+  purple_soft: "#261638"
+
+ide:
+  bg: "#0B0F17"
+  header: "#161D2A"
+  border: "#30363D"
+  text: "#E6EDF3"
+  muted: "#6E7681"
+  keyword: "#FF7B72"
+  string: "#A5D6FF"
+  comment: "#8B949E"
+  highlight: "#F59E0B"
+

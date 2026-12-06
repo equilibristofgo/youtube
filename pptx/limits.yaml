@@ -1,0 +1,90 @@
+# ==============================================================================
+# LÍMITES DE TEXTO, TAMAÑOS DE FUENTE Y VALIDACIÓN PREVIA (limits.yaml)
+# ==============================================================================
+# Este fichero define los umbrales recomendados para evitar textos cortados,
+# desbordes verticales o fuentes ilegibles antes de generar el .pptx.
+#
+# Puedes:
+#   1. Editar estos valores globalmente aquí.
+#   2. Pasar otro fichero con: `uv run python render_deck.py deck.yaml --limits mi_limits.yaml`
+#   3. Sobrescribir cualquier límite puntual dentro del propio YAML de la
+#      presentación añadiendo una sección opcional `limits:`.
+# ==============================================================================
+
+font_sizes:
+  slide_title:   { min: 18.0, default: 23.0, max: 36.0 }
+  subtitle:      { min: 10.5, default: 12.5, max: 16.0 }
+  card_title:    { min: 11.5, default: 14.5, max: 18.0 }
+  card_bullet:   { min: 9.0,  default: 11.0, max: 14.0 }
+  stat_value:    { min: 14.0, default: 19.5, max: 28.0 }
+  callout:       { min: 9.5,  default: 11.5, max: 13.5 }
+  code:          { min: 8.0,  default: 10.0, max: 12.5 }
+  table_cell:    { min: 9.0,  default: 11.0, max: 13.0 }
+
+char_limits:
+  meta:
+    title: 68
+    subtitle: 130
+    footer: 75
+
+  blocks:
+    max_items: 6
+    code: 4
+    period: 18
+    title: 18
+    summary_items: 3
+    summary_chars: 32
+
+  slide_header:
+    kicker: 72
+    title: 74
+    subtitle: 125
+
+  callout:
+    tag: 22
+    text: 145
+
+  stat_box:
+    kicker: 26
+    value: 16
+    caption: 55
+
+  card:
+    badge: 38
+    title: 44
+    max_bullets: 5
+    # Límites orientativos por viñeta según el ancho de la tarjeta
+    bullet_chars_wide: 115     # 1-2 columnas
+    bullet_chars_medium: 85    # 3 columnas o grid 2x2
+    bullet_chars_narrow: 65    # 4 columnas o tarjetas estrechas
+
+  table:
+    max_cols: 5
+    max_rows: 7
+    header_chars: 26
+    cell_chars: 36
+
+  code_window:
+    max_lines: 16
+    max_line_chars: 64
+    filename_chars: 42
+
+  timeline:
+    max_milestones: 5
+    date_chars: 18
+    title_chars: 28
+    max_bullets: 3
+    bullet_chars: 52
+
+  cover_roadmap:
+    transversal_badge: 82
+    max_steps: 5
+    step_chars: 30
+
+geometry_fit:
+  # Estimación de ajuste físico (en pulgadas) según tamaño de fuente real
+  sans_char_width_em: 0.51
+  mono_char_width_em: 0.60
+  line_height_factor: 1.24
+  warn_fill_ratio: 0.92
+

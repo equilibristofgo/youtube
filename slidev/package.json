@@ -1,0 +1,19 @@
+{
+  "name": "equilibristas-slidev-kit",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Presentaciones interactivas y animadas con Slidev + Vue 3 para vídeos y charlas",
+  "scripts": {
+    "dev": "slidev slides.md --open false",
+    "build": "slidev build slides.md",
+    "export-pdf": "slidev export slides.md --output proximos_pasos_slidev.pdf",
+    "export-pptx": "slidev export slides.md --format pptx --output proximos_pasos_slidev.pptx",
+    "export-png": "slidev export slides.md --format png --output slides-png"
+  },
+  "dependencies": {
+    "@slidev/cli": "^51.4.0",
+    "@slidev/theme-default": "latest",
+    "vue": "^3.5.0"
+  }
+}
+

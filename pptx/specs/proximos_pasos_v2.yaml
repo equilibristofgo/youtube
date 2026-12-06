@@ -1,0 +1,352 @@
+# Especificación declarativa completa de la Hoja de Ruta v2 (profundizada).
+# Puedes editar o anonimizar cualquier nombre, importe o hito aquí mismo y ejecutar:
+#   uv run python render_deck.py specs/proximos_pasos_v2.yaml --theme both
+
+meta:
+  title: "Plan de Negocio y Hoja de Ruta v2: De Prototipo a Escala"
+  subtitle: "Modelo «rompe mercado», canales prescriptores, valoración 250k €, ronda F&F (3,2%) y metas 2027–2029"
+  author: "Jose"
+  footer: "HOJA DE RUTA V2 (PROFUNDIZADA)  ·  ESTRATEGIA, OFERTA Y METAS FINANCIERAS"
+  theme: "both"
+  reserve_pip: false
+
+blocks:
+  - code: "01"
+    period: "BASE + ARRANQUE"
+    title: "MVP y 4+4k€"
+    summary:
+      - "MVP probado en casa"
+      - "Empresa + dominio + hosting"
+      - "Arranque: 4k + 4k € socios"
+  - code: "02"
+    period: "DIC – FEB"
+    title: "25 uds y Pilotos"
+    summary:
+      - "Tirada certif. (~25 uds)"
+      - "Pilotos gratis 1 semana"
+      - "Prospección + Plan negocio"
+  - code: "03"
+    period: "MAR – ABR"
+    title: "Oferta y Canales"
+    summary:
+      - "Preventa 100€/año SIEMPRE"
+      - "APPCC, DDD, frío y comedores"
+      - "Garantía + Real Decreto"
+  - code: "04"
+    period: "MAY – JUN"
+    title: "250k€ y F&F 8k"
+    summary:
+      - "Valor 250k€ (JM 52% / JJ 48%)"
+      - "F&F: 8k€ = 3,2% (1,6% c/u)"
+      - "Tickets 1k€ + doblar preventa"
+  - code: "05"
+    period: "FIN '27 – '29"
+    title: "Escala 480k€"
+    summary:
+      - "Fin '27: 1.200 uds (116k€)"
+      - "Jornada reducida (~50k c/u)"
+      - "Fin '28/'29: 480k€ (dejar curro)"
+  - code: "06"
+    period: "B2C + FUTURO"
+    title: "Hogar y Baliza"
+    summary:
+      - "Kickstarter enfocado a hogar"
+      - "Normativa IoT → Baliza"
+      - "Certificar temp. + boca a boca"
+
+slides:
+  - layout: cover_roadmap
+    kicker: "VERSIÓN 2  ·  PLAN CUANTIFICADO"
+    transversal:
+      badge: "ESCALERA DE VALOR Y VIDA DE LOS SOCIOS  //  DEL ARRANQUE A DEDICACIÓN EXCLUSIVA"
+      steps:
+        - "Arranque: 4k+4k €"
+        - "Preventa 100€/año"
+        - "Valor 250k (F&F 8k/3,2%)"
+        - "Fin '27: 1.200 uds (Jornada red.)"
+        - "Fin '28/'29: 480k€ (Dejar empleo)"
+
+  - layout: columns
+    block: 1
+    kicker: "BLOQUE 01  //  QUÉ LLEVAMOS + PRIMER TRAMO OPERATIVO"
+    title: "Base técnica construida y arranque formal (4k + 4k €)"
+    subtitle: "Unimos el MVP ya validado en casa con la infraestructura mínima de empresa y caja inicial"
+    cards:
+      - badge: "01 · ACTIVO CONSTRUIDO"
+        title: "MVP y Testing en Casa"
+        tone: "emerald"
+        bullets:
+          - ["Hardware + Diseño:", "prototipo físico ensamblado y validado en domicilio."]
+          - ["Infra y Stack:", "plataforma de recepción de datos y alertas ya operativa."]
+          - ["Inversión previa:", "600 € en materiales directos más horas de desarrollo."]
+      - badge: "02 · MES 1 DEL CRONOGRAMA"
+        title: "Empresa + Dominio + Hosting"
+        tone: "cyan"
+        bullets:
+          - ["Identidad lista:", "registro de dominio, correo corporativo y hosting productivo."]
+          - ["Base societaria:", "preparar el paraguas legal desde el inicio del bloque semestral."]
+          - ["Imagen profesional:", "imprescindible antes de visitar consultoras y restaurantes."]
+      - badge: "03 · TESORERÍA FUNDACIONAL"
+        title: "Caja de Arranque: 4 + 4 mil €"
+        tone: "amber"
+        bullets:
+          - ["Aportación simétrica:", "4.000 € JM + 4.000 € JJ = 8.000 € de pulmón inicial."]
+          - ["Destino directo:", "financiar tirada de certificación, trámites y primeros pilotos."]
+          - ["Reserva prevista:", "otros 4k + 4k € contemplados si surgen nuevos gastos al cierre."]
+    callout:
+      tag: "ARRANQUE 8.000 €"
+      tone: "emerald"
+      text: "Con 4k + 4k € aportados por los socios financiamos el semestre inicial sin depender de terceros desde el día uno."
+
+  - layout: kpis_and_cards
+    block: 2
+    kicker: "BLOQUE 02  //  DICIEMBRE – FEBRERO: VALIDACIÓN Y LOTE DE CERTIFICAR"
+    title: "La jugada maestra de las ~25 unidades: certificar y rotar pilotos"
+    subtitle: "Convertir el coste de la tirada de certificación en una máquina rotativa de pruebas gratuitas de 1 semana"
+    stats:
+      - { kicker: "LOTE PRE-SERIE",        value: "~25 uds ???",      tone: "purple",  caption: "Tirada corta destinada a laboratorio y calle." }
+      - { kicker: "GANCHO DE ENTRADA",     value: "Piloto 1 Semana",  tone: "cyan",    caption: "Instalación sin compromiso en el restaurante." }
+      - { kicker: "CAPACIDAD DE ROTACIÓN", value: "60–80 locales/mes", tone: "emerald", caption: "Rotando ~20 uds de demo cada 7 días." }
+    cards:
+      - badge: "DOBLE RETORNO DE LA TIRADA"
+        title: "De gasto de homologación a herramienta comercial"
+        tone: "purple"
+        bullets:
+          - ["Unidades de ensayo:", "cubren las muestras exigidas para superar la certificación."]
+          - ["Pool de pruebas piloto:", "el resto del lote rota 1 semana por cliente potencial."]
+          - ["Cierre por uso real:", "cuando el hostelero ve sus cámaras en el móvil 7 días, cuesta quitarlo."]
+      - badge: "VALIDACIÓN DE CAMPO Y PLAN"
+        title: "Familia, Restaurantes y Plan de Negocio"
+        tone: "cyan"
+        bullets:
+          - ["Testing cercano (familia):", "pulir autoinstalación y alertas antes de dejar pilotos en bares."]
+          - ["Prospección directa:", "medir cuántos pilotos de 1 semana convierten a preventa pagada."]
+          - ["Plan de negocio cerrado:", "con tasa real de conversión piloto → cliente."]
+    callout:
+      tag: "TIRADA = VENTAS"
+      tone: "purple"
+      text: "La tirada de ~25 unidades cumple doble misión: desbloquea la homologación técnica y alimenta las pruebas piloto de 1 semana."
+
+  - layout: columns
+    block: 3
+    kicker: "BLOQUE 03 (PARTE 1)  //  ESTRATEGIA DE PRECIOS «ROMPE MERCADO»"
+    title: "Oferta «Rompe Mercado»: Preventa vitalicia vs Precio a 6 meses"
+    subtitle: "Eliminar toda fricción de entrada combinando precio anual redondo, garantía total y argumento normativo"
+    cards:
+      - badge: "OFERTA LANZAMIENTO · PREVENTA"
+        title: "100 € / año SIEMPRE"
+        tone: "emerald"
+        bullets:
+          - ["0 € pago inicial:", "eliminamos la barrera del coste del dispositivo en preventa."]
+          - ["Precio congelado de por vida:", "«100 €/año siempre» premia al que confía primero."]
+          - ["Cupo acotado (~80 disp.):", "genera urgencia real y protege el margen futuro."]
+          - ["Cobro por adelantado:", "financia tesorería antes de escalar fabricación."]
+      - badge: "TARIFA ESTÁNDAR · A LOS 6 MESES"
+        title: "50 € alta + 100 € / año"
+        tone: "cyan"
+        bullets:
+          - ["50 € pago inicial:", "cubre el coste de fabricación del hardware entregado."]
+          - ["100 € / año suscripción:", "ingreso anual limpio (~8,3 €/mes) de altísima retención."]
+          - ["Ancla comercial perfecta:", "hace que entrar hoy en preventa ahorre 50 € directos."]
+          - ["Escalable en volumen:", "tarifa competitiva frente a soluciones industriales caras."]
+      - badge: "CONFIANZA + ARGUMENTARIO LEGAL"
+        title: "Garantía y Real Decreto"
+        tone: "amber"
+        bullets:
+          - ["Garantía anti-retraso:", "devolución del 100% si nos retrasamos en la entrega/certificación."]
+          - ["Guía de venta:", "guion estructurado para rebatir objeciones en 5 minutos."]
+          - ["Normativa / Real Decreto:", "apoyar la venta en la obligación legal vigente de control térmico."]
+    callout:
+      tag: "CERO RIESGO CLIENTE"
+      tone: "emerald"
+      text: "Piloto 1 semana gratis + 100 €/año para siempre + Garantía de devolución si hay retraso = propuesta casi imposible de rechazar."
+
+  - layout: grid
+    block: 3
+    kicker: "BLOQUE 03 (PARTE 2)  //  CANALES MULTIPLICADORES Y PRESCRIPTORES B2B"
+    title: "No ir solo puerta a puerta: quién ya entra hoy en las cocinas"
+    subtitle: "Cuatro aliados B2B que multiplican la distribución + 1 mes de sprint comercial enfocado"
+    cards:
+      - badge: "CANAL ESTRELLA · SEGURIDAD ALIMENTARIA"
+        title: "Consultoras APPCC (+ Dashboard Específico)"
+        tone: "cyan"
+        bullets:
+          - ["Panel multi-cliente:", "crearles una vista donde supervisen todos sus restaurantes asesorados."]
+          - ["Efecto multiplicador:", "1 consultora convencida puede prescribir 30–100 locales de golpe."]
+      - badge: "CANAL RECURRENTE EN LOCAL"
+        title: "Empresas Control de Plagas (DDD)"
+        tone: "emerald"
+        bullets:
+          - ["Visita periódica asegurada:", "ya entran obligatoriamente en bares, hoteles y obradores."]
+          - ["Venta cruzada natural:", "añaden valor digital a su cuota sanitaria con comisión o marca blanca."]
+      - badge: "CANAL TÉCNICO DE CONFIANZA"
+        title: "Instaladores de Frío Industrial"
+        tone: "purple"
+        bullets:
+          - ["Detección preventiva:", "nuestras alertas les avisan antes de que una cámara rompa compresor."]
+          - ["Instalación inmediata:", "dejan el sensor puesto en cada mantenimiento o cámara nueva."]
+      - badge: "CUENTAS DE MAYOR VOLUMEN"
+        title: "Comedores + «1 Mes de Comercial»"
+        tone: "amber"
+        bullets:
+          - ["Comedores colectivos:", "colegios, residencias y cáterings con exigencia normativa estricta."]
+          - ["1 mes intensivo comercial:", "bloque dedicado en exclusiva a cerrar estos acuerdos y preventas."]
+    callout:
+      tag: "DASHBOARD APPCC"
+      tone: "cyan"
+      text: "Construir el dashboard específico para consultoras APPCC convierte a los auditores sanitarios en nuestra propia fuerza de ventas."
+
+  - layout: kpis_and_cards
+    block: 4
+    kicker: "BLOQUE 04 (PARTE 1)  //  RESPUESTA A «¿VALOR EMPRESA?» Y PACTO DE SOCIOS"
+    title: "Valoración racionalizada en 250.000 € y reparto JM 52% / JJ 48%"
+    subtitle: "Fórmula transparente basada en aportación de la idea inicial más dos años de trabajo comprometido"
+    stats:
+      - { kicker: "IDEA INICIAL (JM)",     value: "10.000 €",  tone: "purple", caption: "Reconocimiento al concepto semilla." }
+      - { kicker: "TRABAJO AÑO '26",       value: "120.000 €", tone: "cyan",   caption: "60k € JM + 60k € JJ dedicación." }
+      - { kicker: "TRABAJO AÑO '27",       value: "120.000 €", tone: "cyan",   caption: "60k € JM + 60k € JJ (vesting)." }
+      - { kicker: "VALORACIÓN BASE TOTAL", value: "250.000 €", tone: "amber",  caption: "Base exacta para socios y F&F." }
+    cards:
+      - badge: "REPARTO MATEMÁTICO EXACTO"
+        title: "JM 52% (130k €)  ·  JJ 48% (120k €)"
+        tone: "emerald"
+        bullets:
+          - ["Cero arbitrariedad:", "130.000 € / 250.000 € = 52,0% para JM; 120.000 € / 250.000 € = 48,0% para JJ."]
+          - ["Vinculado a trabajo '26–'27:", "permite ligar las participaciones a permanencia real (vesting de 2 años)."]
+      - badge: "CAJA APORTADA POR LOS SOCIOS"
+        title: "4 + 4 mil € Arranque  |  4 + 4 mil € Cierre"
+        tone: "amber"
+        bullets:
+          - ["8.000 € iniciales (4k + 4k):", "liquidez inmediata puesta a partes iguales para arrancar."]
+          - ["8.000 € contingentes (4k + 4k):", "previstos para cubrir «nuevos gastos» o cierre de certificaciones."]
+    callout:
+      tag: "VALOR = 250.000 €"
+      tone: "amber"
+      text: "Valorar la compañía en 250k € resuelve de golpe el Pacto de Socios (52% / 48%) y sirve de referencia limpia para la entrada de F&F."
+
+  - layout: columns
+    block: 4
+    kicker: "BLOQUE 04 (PARTE 2)  //  ESTRUCTURA EXACTA DE LA RONDA F&F Y PREVENTA"
+    title: "Ronda F&F: 8.000 € por el 3,2% + incentivo «doblar preventa»"
+    subtitle: "Convertimos a los pequeños partícipes cercanos en embajadores comerciales con riesgo acotado"
+    cards:
+      - badge: "MATEMÁTICA DE LA RONDA"
+        title: "8.000 € = 3,2% Equity"
+        tone: "emerald"
+        bullets:
+          - ["Valoración coherente:", "8.000 € / 250.000 € equivale exactamente a un 3,2% de la sociedad."]
+          - ["Dilución simétrica:", "repartir 1,6% cada socio (JM pasa a 50,4% y JJ a 46,4%)."]
+          - ["Tickets de 1.000 €:", "hasta 8 participaciones sencillas para familia, amigos y aliados."]
+      - badge: "MECÁNICA F&F&F (EMBAJADORES)"
+        title: "Doblar lo que Pre-vendan"
+        tone: "amber"
+        bullets:
+          - ["Inversor que abre puertas:", "si un partícipe trae restaurantes en preventa, doblamos su beneficio/incentivo."]
+          - ["Smart money cercano:", "ideal para amigos con contactos en hostelería, frío o franquicias."]
+          - ["Alineación total:", "ganan ellos y ganamos tracción comercial desde el minuto uno."]
+      - badge: "CONTROL DE CUPO Y MARGEN"
+        title: "Límite: ~80 Disp. Reducidos"
+        tone: "cyan"
+        bullets:
+          - ["Tope promocional:", "limitar la venta a precio reducido (100 €/año sin alta) a ~80 equipos."]
+          - ["80 uds × 100 € = 8.000 €:", "genera otros 8.000 € de caja limpia por ventas reales."]
+          - ["Protección de tarifa:", "a partir del equipo 81 o mes 6 entra la tarifa completa (50 + 100 €)."]
+    callout:
+      tag: "CAP TABLE LIMPIA"
+      tone: "emerald"
+      text: "Tras la ronda F&F del 3,2%, los fundadores retienen el 96,8% de la empresa sumando 8k € de inversión + 8k € de socios + preventas."
+
+  - layout: columns
+    block: 5
+    kicker: "BLOQUE 05 (PARTE 1)  //  CONTROL DE CAJA A 6 MESES E HITO FIN DE 2027"
+    title: "Del control de caja al mes 6 hasta los 1.200 equipos a fin de 2027"
+    subtitle: "Vigilar la tesorería en el valle inicial y escalar hasta permitir jornada reducida de ambos socios"
+    cards:
+      - badge: "PREGUNTA DE TESORERÍA · MES 6"
+        title: "¿Cuánto $ falta al mes 6 con «pocos» clientes?"
+        tone: "amber"
+        bullets:
+          - ["Escenario conservador:", "medir gasto fijo mensual (hosting, SIMs/IoT, gestoría, certificaciones)."]
+          - ["Colchón disponible:", "8k € arranque + 8k € F&F + 8k € cierre contingente = hasta 24.000 €."]
+          - ["Punto de equilibrio bajo:", "sin sueldos fijos iniciales, unas decenas de preventas cubren estructura."]
+          - ["Regla de disciplina:", "no escalar compras grandes de stock hasta validar rotación de las 25 uds."]
+      - badge: "HITO FIN '27 · PRIMER SALTO VITAL"
+        title: "1.200 Dispositivos → Jornada Reducida"
+        tone: "cyan"
+        bullets:
+          - ["Parque activo:", "alcanzar 1.200 dispositivos instalados y renovando cuota."]
+          - ["Facturación objetivo:", "58.000 € × 2 = 116.000 € anuales (combinando renovaciones y altas)."]
+          - ["Valor del 3,2% F&F:", "la participación F&F ya respalda un negocio con +100k € recurrentes."]
+          - ["Impacto personal:", "permite pasar a JORNADA REDUCIDA (~50.000 € cada socio)."]
+    callout:
+      tag: "FIN '27: 1.200 UDS"
+      tone: "cyan"
+      text: "1.200 dispositivos (~25–30 consultoras/rutas B2B activas) generan ~116k € y liberan medio día laboral a cada fundador."
+
+  - layout: flow_steps
+    block: 5
+    kicker: "BLOQUE 05 (PARTE 2)  //  ESCALADO 2028 – 2029: INDEPENDENCIA FINANCIERA"
+    title: "Hito Fin '28 → Fin '29: +3.600 equipos, 480k € y dejar el empleo"
+    subtitle: "El efecto bola de nieve de un ingreso anual recurrente (100 €/año) con baja tasa de cancelación"
+    cards:
+      - badge: "FASE 1 · LANZAMIENTO '26"
+        title: "80 → 300 disp."
+        tone: "emerald"
+        bullets:
+          - ["Foco:", "certificar, cerrar pilotos de 1 semana y agotar cupo de preventa."]
+          - ["Ingresos:", "primeros 8k–30k € que validan retención y canales APPCC/DDD."]
+          - ["Dedicación:", "compatible con empleo actual."]
+      - badge: "FASE 2 · HITO FIN '27"
+        title: "1.200 disp. (116k €)"
+        tone: "cyan"
+        bullets:
+          - ["Facturación:", "58 mil × 2 = 116.000 € de negocio recurrente consolidado."]
+          - ["Tracción B2B:", "canales prescriptores aportando altas cada mes."]
+          - ["Hito vital:", "JORNADA REDUCIDA (~50k € c/uno)."]
+      - badge: "FASE 3 · FIN '28 → FIN '29"
+        title: "+3.600 disp. → 480k €"
+        tone: "purple"
+        bullets:
+          - ["Parque acumulado:", "~4.800 dispositivos generando 480.000 € anuales."]
+          - ["Valor / Retorno:", "escala 20% + 20% × 4 (~400k €) de creación patrimonial."]
+          - ["Hito vital:", "DEJO TRABAJO (~200.000 € c/uno)."]
+    callout:
+      tag: "META 480K € ARR"
+      tone: "purple"
+      text: "La recurrencia anual acumula clientes: cada año sumas las nuevas altas encima de la base que renueva sus 100 €/año."
+
+  - layout: grid
+    block: 6
+    kicker: "BLOQUE 06  //  LÍNEA PARALELA B2C (KICKSTARTER) Y CATALIZADORES FUTUROS"
+    title: "Spin-off Hogar en Kickstarter y vientos de cola regulatorios"
+    subtitle: "Separar la marca/formato doméstico del canal profesional B2B y aprovechar el viento normativo"
+    cards:
+      - badge: "NUEVA VÍA B2C · CROWDFUNDING"
+        title: "Kickstarter Enfocado al Hogar"
+        tone: "purple"
+        bullets:
+          - ["Producto diferenciado:", "servicios, estética y formato distintos al modelo industrial B2B."]
+          - ["Financiación sin dilución:", "campaña pre-pagada para neveras domésticas, segundas residencias o vino."]
+      - badge: "VIENTO DE COLA REGULATORIO"
+        title: "Real Decreto Hoy → «Efecto Baliza IoT» Mañana"
+        tone: "amber"
+        bullets:
+          - ["Corto plazo:", "usar la normativa / Real Decreto actual como palanca en la guía de venta."]
+          - ["Medio plazo:", "si exigen telemetría conectada obligatoria (tipo baliza), explota el mercado."]
+      - badge: "BARRERA TÉCNICA PREMIUM"
+        title: "Certificar Temperatura Oficialmente"
+        tone: "cyan"
+        bullets:
+          - ["Salto metrológico:", "pasar de alerta preventiva a registro certificado válido ante inspección."]
+          - ["Mayor ticket en cuentas grandes:", "abre puertas de comedores, cadenas, farmacia y logística fría."]
+      - badge: "CRECIMIENTO COMPUESTO"
+        title: "Boca a Boca + Red de Prescriptores"
+        tone: "emerald"
+        bullets:
+          - ["Doble motor orgánico:", "recomendación entre hosteleros + cartera de consultoras APPCC y DDD."]
+          - ["CAC mínimo:", "es la llave para pasar de 1.200 a +4.800 dispositivos sin disparar gasto en anuncios."]
+    callout:
+      tag: "HOJA DE RUTA CERRADA"
+      tone: "emerald"
+      text: "Todo encaja en una misma tesis: hardware económico + recurrencia anual + prescriptores B2B = camino realista a 480k €."
+

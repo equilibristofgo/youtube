@@ -1,0 +1,42 @@
+# Tema: Light Executive (claro limpio para impresión o informes)
+name: "light"
+
+fonts:
+  heading: "Liberation Sans"
+  sans: "Liberation Sans"
+  mono: "DejaVu Sans Mono"
+
+geometry:
+  card_radius: 0.11
+  pill_radius: 0.08
+  border_pt: 1.0
+  top_accent_bar: true
+  bullet_symbol: "▸ "
+
+colors:
+  bg: "#F8FAFC"
+  surface: "#FFFFFF"
+  surface_alt: "#F1F5F9"
+  border: "#CBD5E1"
+  text: "#0F172A"
+  muted: "#475569"
+  accent: "#0284C7"
+  secondary: "#059669"
+  warning: "#D97706"
+  purple: "#7C3AED"
+  accent_soft: "#E0F2FE"
+  secondary_soft: "#D1FAE5"
+  warning_soft: "#FEF3C7"
+  purple_soft: "#EDE9FE"
+
+ide:
+  bg: "#0F172A"
+  header: "#1E293B"
+  border: "#334155"
+  text: "#F1F5F9"
+  muted: "#64748B"
+  keyword: "#FB7185"
+  string: "#7DD3FC"
+  comment: "#94A3B8"
+  highlight: "#FBBF24"
+

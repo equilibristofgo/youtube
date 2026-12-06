@@ -1,0 +1,370 @@
+# ==============================================================================
+# GUÍA RÁPIDA DEL FORMATO YAML DE PRESENTACIONES (render_deck.py)
+# ==============================================================================
+# Ejecución:
+#   uv run python render_deck.py examples/catalogo_completo_demo.yaml
+#   uv run python render_deck.py archivo.yaml --theme both
+#   uv run python render_deck.py archivo.yaml --theme light -o salida.pptx
+#
+# 1. CABECERA GLOBAL (`meta`) Y ESTILOS / TEMAS (`themes/*.yaml` + `style:`)
+#   meta:
+#     title:       Título principal de la presentación
+#     subtitle:    Subtítulo global (usado en portadas y metadatos del .pptx)
+#     author:      Autor en propiedades del documento
+#     footer:      Texto izquierdo del pie de página en todas las diapositivas
+#     theme:       Nombre en `themes/` ("dark", "light", "corporate_navy",
+#                  "editorial_warm"), "both", o ruta a tu propio `mi_tema.yaml`.
+#     reserve_pip: true | false  (reserva recuadro LIVE CAM // PIP abajo a la derecha)
+#
+#   style:         (OPCIONAL — sobrescribe colores, fuentes o bordes sin crear otro tema;
+#                   los fondos suaves `*_soft` y el contraste se recalculan solos)
+#     accent:        "#FF6B35"            # Nuevo color principal de marca
+#     secondary:     "#10B981"            # Color secundario
+#     font_heading:  "Liberation Serif"   # Fuente de titulares
+#     font_sans:     "Liberation Sans"    # Fuente de cuerpo
+#     font_mono:     "DejaVu Sans Mono"   # Fuente de etiquetas, números y código
+#     card_radius:   0.04                 # 0.0 = esquinas rectas, 0.11 = redondeado suave
+#     top_accent_bar: true                # Franja superior de color en tarjetas
+#     bullet_symbol: "▸ "                 # Ej: "▸ ", "— ", "• ", "→ "
+#
+# 2. ÍNDICE DE BLOQUES (`blocks` — TOTALMENTE OPCIONAL)
+#   - Si omites `blocks:` (o lo dejas vacío `[]`), ninguna slide dibuja la barra
+#     superior y la cabecera sube automáticamente aprovechando todo el alto.
+#   - Si defines `blocks:`, en cada slide puedes indicar `block: 1` (1..N o código
+#     como `"02"`). Si en una slide concreta pones `show_blocks: false` u omites
+#     `block:`, esa slide oculta la barra superior y gana espacio vertical.
+#
+# 3. COLORES SEMÁNTICOS (`tone`)
+#   Valores admitidos en tarjetas, KPIs, gráficas, tablas y callouts:
+#     "cyan" (por defecto) | "emerald" | "amber" | "purple" | "#RRGGBB"
+#
+# 4. VIÑETAS (`bullets`)
+#   Cada elemento de `bullets:` puede ser:
+#     - Texto simple:               "Validación completada en laboratorio."
+#     - Par [Negrita, explicación]: ["Coste unitario:", "reducido un 35% en serie."]
+#
+# 5. ELEMENTOS TRANSVERSALES Y CONTROL OPCIONALES
+#   callout:       Franja inferior destacada ({ tag, tone, text }).
+#   notes: |       Guion de locución en Notas del Orador de LibreOffice.
+#   enabled: false Permite ocultar temporalmente una slide sin borrarla del YAML.
+#   limits:        (OPCIONAL — sobrescribe límites globales de `limits.yaml`
+#                   para validar antes de renderizar: char_limits, font_sizes)
+#     char_limits:
+#       slide_header: { title: 80 }
+#       card: { max_bullets: 4 }
+#   CLI útil:
+#     --check        Valida límites y ajuste por caja/font_size sin generar .pptx
+#     --strict       Falla con código != 0 si hay avisos de desborde/límite
+#     --limits f.yml Usa un fichero de límites distinto al `limits.yaml` base
+#
+# 6. CATÁLOGO DE LAYOUTS DISPONIBLES (`layout`)
+#   - cover_roadmap    : Portada con columnas de `blocks` + barra inferior `transversal`.
+#   - cover_hero       : Portada limpia sin bloques (`kicker`, `tags`, `stats` opcionales).
+#   - section_divider  : Portadilla de capítulo con `number` gigante, `title` y `tags`.
+#   - columns          : 1 a 4 tarjetas en paralelo (`cards`).
+#   - grid             : Cuadrícula 2×N compacta (`cards`, opcional `cols: 2`).
+#   - kpis_and_cards   : Fila superior de métricas (`stats`) + tarjetas debajo (`cards`).
+#   - flow_steps       : 2 a 4 tarjetas conectadas con flechas `→` (`cards`).
+#   - hub_convergence  : 2 `origins` (izq) → `hub` central (`⇅`) → `target` (dcha).
+#   - comparison_table : Tabla nativa editable (`table: { headers, rows, highlight_col }`).
+#   - chart_and_cards  : Gráfica nativa editable (`chart: { type: column|bar|line|pie, ... }`) + `cards`.
+#   - code_and_cards   : Ventana IDE (`code: { filename, highlight_lines, snippet }`) + `cards`.
+#   - timeline         : Línea temporal horizontal de hitos (`milestones`).
+#   - image_and_cards  : Imagen ajustada sin deformar (`image: { path, side, caption }`) + `cards`.
+# ==============================================================================
+
+meta:
+  title: "NovaSense IoT: De Prototipo a Escala Comercial"
+  subtitle: "Ejemplo 100% anonimizado que muestra todos los layouts y piezas visuales del motor"
+  author: "Equipo Producto"
+  footer: "NOVASENSE IOT · PLANTILLA DEMO REUTILIZABLE"
+  theme: "both"
+  reserve_pip: false
+
+blocks:
+  - code: "01"
+    period: "FASE BASE"
+    title: "MVP y Pilotos"
+    summary:
+      - "Hardware v1 operativo"
+      - "Lote pre-serie de demos"
+      - "Validación en campo"
+  - code: "02"
+    period: "GO-TO-MARKET"
+    title: "Oferta y Tarifas"
+    summary:
+      - "Suscripción anual simple"
+      - "Garantía de entrega"
+      - "Canales prescriptores"
+  - code: "03"
+    period: "ARQUITECTURA"
+    title: "Stack Técnico"
+    summary:
+      - "Agente ligero en Go"
+      - "Alertas en tiempo real"
+      - "Panel multi-cliente"
+  - code: "04"
+    period: "FINANZAS"
+    title: "Ronda y Escala"
+    summary:
+      - "Valoración pre-semilla"
+      - "Proyección ARR 3 años"
+      - "Independencia operativa"
+
+slides:
+  # ---------------------------------------------------------------------------
+  # 1. PORTADA CON ROADMAP DE BLOQUES (`cover_roadmap`)
+  # ---------------------------------------------------------------------------
+  - layout: cover_roadmap
+    kicker: "CATÁLOGO VISUAL · EJEMPLO ANONIMIZADO"
+    transversal:
+      badge: "HILO CONDUCTOR // MADUREZ DE PRODUCTO Y RECURRENCIA ANUAL"
+      steps:
+        - "Prototipo validado"
+        - "Pilotos de 7 días"
+        - "Suscripción anual"
+        - "Red de prescriptores"
+        - "Escala 5.000 nodos"
+    notes: |
+      Portada generada desde YAML. Resume los 4 bloques de la demo y la barra inferior de progresión.
+
+  # ---------------------------------------------------------------------------
+  # 2. SEPARADOR DE CAPÍTULO (`section_divider`)
+  # ---------------------------------------------------------------------------
+  - layout: section_divider
+    number: "01"
+    tone: "emerald"
+    kicker: "APERTURA DE BLOQUE // VALIDACIÓN EN CAMPO"
+    title: "Del laboratorio a pruebas reales sin fricción"
+    subtitle: "Cómo reutilizar el primer lote pre-serie para validar conversión comercial cada semana."
+    tags:
+      - "Hardware Pre-serie"
+      - "Pilotos 7 Días"
+      - "Conversión Medible"
+    notes: |
+      Ejemplo del layout section_divider: ideal para separar bloques largos en un vídeo o charla.
+
+  # ---------------------------------------------------------------------------
+  # 3. MÉTRICAS KPI + TARJETAS (`kpis_and_cards`)
+  # ---------------------------------------------------------------------------
+  - layout: kpis_and_cards
+    block: 1
+    kicker: "BLOQUE 01 // MÉTRICAS DE VALIDACIÓN"
+    title: "El lote de homologación trabaja también como motor comercial"
+    subtitle: "Ejemplo de combinación de fila superior de KPIs numéricos y tarjetas inferiores"
+    stats:
+      - kicker: "LOTE INICIAL"
+        value: "30 uds"
+        tone: "purple"
+        caption: "Ensayos + unidades rotativas."
+      - kicker: "DURACIÓN PILOTO"
+        value: "7 días"
+        tone: "cyan"
+        caption: "Instalación autónoma en 3 min."
+      - kicker: "CAPACIDAD DEMO"
+        value: "~80 / mes"
+        tone: "emerald"
+        caption: "Rotando 20 equipos activos."
+      - kicker: "COSTE SEMILLA"
+        value: "10.000 €"
+        tone: "amber"
+        caption: "Financiado por fundadores."
+    cards:
+      - badge: "EFICIENCIA DE CAPITAL"
+        title: "Cero unidades paradas en almacén"
+        tone: "purple"
+        bullets:
+          - ["Muestras de laboratorio:", "cubren la homologación regulatoria obligatoria."]
+          - ["Pool comercial vivo:", "cada unidad libre pasa una semana en un cliente potencial."]
+      - badge: "APRENDIZAJE EN CALLE"
+        title: "Métricas antes de fabricar en volumen"
+        tone: "cyan"
+        bullets:
+          - ["Cobertura y batería:", "validación en cámaras reales con aislamiento metálico."]
+          - ["Tasa de cierre:", "medir qué porcentaje compra al terminar la semana de prueba."]
+    callout:
+      tag: "REGLA DE ORO"
+      tone: "emerald"
+      text: "No escalar compras de inventario hasta confirmar una conversión piloto → cliente superior al 40%."
+
+  # ---------------------------------------------------------------------------
+  # 4. TABLA COMPARATIVA NATIVA (`comparison_table`)
+  # ---------------------------------------------------------------------------
+  - layout: comparison_table
+    block: 2
+    kicker: "BLOQUE 02 // TABLA COMPARATIVA NATIVA EDITABLE"
+    title: "Comparativa de planes comerciales y posicionamiento"
+    subtitle: "Tabla nativa de LibreOffice / PowerPoint con columna recomendada resaltada automáticamente"
+    table:
+      tone: "cyan"
+      highlight_col: 1
+      headers:
+        - "Característica"
+        - "Preventa Fundadores"
+        - "Plan Estándar B2B"
+        - "Competencia Tradicional"
+      rows:
+        - ["Cuota de alta / hardware", "0 € (incluido)", "50 € pago único", "280 € – 450 €"]
+        - ["Suscripción anual", "100 € / año SIEMPRE", "100 € / año", "180 € – 300 € / año"]
+        - ["Instalación en local", "Autoinstalable (3 min)", "Autoinstalable (3 min)", "Técnico presencial"]
+        - ["Garantía de entrega", "Reembolso 100% si retraso", "Entrega en 72 h", "Permanencia 24 meses"]
+        - ["Panel multi-sede / auditor", "Incluido", "Incluido", "Módulo extra de pago"]
+    callout:
+      tag: "OFERTA LANZAMIENTO"
+      tone: "cyan"
+      text: "La columna resaltada elimina el pago inicial y congela la tarifa anual para los primeros 80 clientes."
+
+  # ---------------------------------------------------------------------------
+  # 5. LÍNEA TEMPORAL HORIZONTAL (`timeline`)
+  # ---------------------------------------------------------------------------
+  - layout: timeline
+    block: 2
+    kicker: "BLOQUE 02 // CRONOGRAMA OPERATIVO"
+    title: "Despliegue comercial en 4 trimestres"
+    subtitle: "Ejemplo del layout timeline con carril horizontal conectado y tarjetas por hito"
+    milestones:
+      - date: "TRIMESTRE 1"
+        badge: "VALIDACIÓN"
+        title: "Pilotos en Calle"
+        tone: "emerald"
+        bullets:
+          - "Rotación semanal del lote inicial."
+          - "Ajuste de guion comercial."
+      - date: "TRIMESTRE 2"
+        badge: "HOMOLOGACIÓN"
+        title: "Certificación y Sociedad"
+        tone: "cyan"
+        bullets:
+          - "Ensayo superado y alta societaria."
+          - "Apertura de preventa limitada."
+      - date: "TRIMESTRE 3"
+        badge: "CANALES B2B"
+        title: "Red de Prescriptores"
+        tone: "amber"
+        bullets:
+          - "Panel específico para consultoras."
+          - "Acuerdos con instaladores."
+      - date: "TRIMESTRE 4"
+        badge: "ESCALADO"
+        title: "Serie Industrial"
+        tone: "purple"
+        bullets:
+          - "Fabricación de +1.000 unidades."
+          - "Automatización de soporte."
+
+  # ---------------------------------------------------------------------------
+  # 6. VENTANA DE CÓDIGO IDE + TARJETAS (`code_and_cards` SIN barra de bloques)
+  # ---------------------------------------------------------------------------
+  - layout: code_and_cards
+    show_blocks: false
+    kicker: "VISTA TÉCNICA (CON show_blocks: false PARA GANAR ALTURA)"
+    title: "Telemetría ligera y alertas deterministas en el borde"
+    subtitle: "Al desactivar la barra superior en esta slide, el código y las tarjetas aprovechan todo el lienzo"
+    code:
+      filename: "edge/monitor.go"
+      highlight_lines: [7, 8, 9]
+      font_size: 10.0
+      snippet: |
+        package edge
+
+        import "time"
+
+        // Evalúa umbral con ventana anti-falsas alarmas
+        func CheckTemp(tempC, limitC float64, d time.Duration) Alert {
+            if tempC > limitC && d >= 15*time.Minute {
+                return TriggerCritical("CADENA_FRIO", tempC)
+            }
+            return StatusOK(tempC)
+        }
+    cards:
+      - badge: "CERO FALSAS ALARMAS"
+        title: "Filtro de apertura de puerta"
+        tone: "cyan"
+        bullets:
+          - ["Ventana temporal:", "ignora picos breves al cargar mercancía en cocina."]
+          - ["Ahorro de batería:", "transmite solo deltas relevantes o latido horario."]
+      - badge: "TRAZABILIDAD LEGAL"
+        title: "Registro listo para inspección"
+        tone: "emerald"
+        bullets:
+          - ["Histórico inmutable:", "exportación automática en PDF/CSV para auditorías."]
+          - ["Multi-sede:", "una consultora supervisa decenas de cámaras en una sola vista."]
+    callout:
+      tag: "BLOQUES OPCIONALES"
+      tone: "purple"
+      text: "Observa cómo esta diapositiva oculta el índice superior con `show_blocks: false` y amplía la ventana IDE."
+
+  # ---------------------------------------------------------------------------
+  # 7. GRÁFICA NATIVA EDITABLE + ANÁLISIS (`chart_and_cards`)
+  # ---------------------------------------------------------------------------
+  - layout: chart_and_cards
+    block: 4
+    kicker: "BLOQUE 04 // PROYECCIÓN FINANCIERA NATIVA"
+    title: "Crecimiento compuesto del ingreso anual recurrente (ARR)"
+    subtitle: "Gráfica OpenXML real: en LibreOffice Impress puedes hacer doble clic y editar sus números"
+    chart:
+      type: "column"
+      tone: "cyan"
+      badge: "EVOLUCIÓN ANUAL (MILES DE €)"
+      title: "Facturación Recurrente vs Coste Operativo"
+      categories: ["Año 1", "Año 2", "Año 3", "Año 4"]
+      series:
+        - name: "Ingresos Recurrentes (k€)"
+          tone: "cyan"
+          values: [18, 120, 310, 480]
+        - name: "Costes Estructura (k€)"
+          tone: "amber"
+          values: [14, 42, 95, 135]
+    cards:
+      - badge: "EFECTO BOLA DE NIEVE"
+        title: "Alta retención en suscripción anual"
+        tone: "emerald"
+        bullets:
+          - ["Renovación automática:", "cada nueva cohorte se suma sobre la base instalada previa."]
+          - ["Año 2 (1.200 nodos):", "permite reducir jornada laboral con margen positivo."]
+      - badge: "ESCALA SOSTENIBLE"
+        title: "Independencia sin rondas agresivas"
+        tone: "purple"
+        bullets:
+          - ["Año 4 (4.800 nodos):", "480k € de ARR con costes de nube muy contenidos."]
+          - ["Dedicación 100%:", "el propio flujo de caja financia salarios de mercado."]
+
+  # ---------------------------------------------------------------------------
+  # 8. DIAGRAMA DE CONVERGENCIA (`hub_convergence`)
+  # ---------------------------------------------------------------------------
+  - layout: hub_convergence
+    block: 4
+    kicker: "BLOQUE 04 // ESTRUCTURA SOCIETARIA Y RONDA INICIAL"
+    title: "Equilibrio entre valoración base, pacto de socios y entrada semilla"
+    subtitle: "Diagrama vectorial editable para explicar cómo conectan activos, gobierno y dilución"
+    origins:
+      - badge: "APORTACIÓN INTELECTUAL"
+        title: "MVP + Lote Pre-serie"
+        tone: "purple"
+        bullets:
+          - "Prototipo funcional ya validado."
+          - "Riesgo tecnológico despejado."
+      - badge: "COMPROMISO DE EJECUCIÓN"
+        title: "Dedicación 24 Meses"
+        tone: "cyan"
+        bullets:
+          - "Trabajo comprometido de los socios."
+          - "Cláusulas de permanencia (vesting)."
+    hub:
+      tone: "amber"
+      top_pill: "VALORACIÓN BASE: 250k €"
+      connector_label: "⇅  Alineación previa"
+      bottom_pill: "PACTO DE SOCIOS"
+      description: "Reparto transparente proporcional a lo aportado antes de abrir el capital a terceros."
+    target:
+      badge: "MICRO-RONDA CERCANA"
+      title: "Entrada Aliados: 8k € (3,2%)"
+      tone: "emerald"
+      bullets:
+        - ["Dilución mínima:", "los fundadores conservan el 96,8% del control."]
+        - ["Tickets accesibles:", "participaciones pequeñas de 1.000 €."]
+        - ["Embajadores:", "incentivo extra por clientes pre-vendidos."]
+    callout:
+      tag: "PLANTILLA LISTA"
+      tone: "emerald"
+      text: "Cambia cualquier cifra o texto en este YAML y regenera el .pptx en menos de un segundo."

@@ -3,20 +3,25 @@ client_secret*.json
 youtube.token*.json
 *.token.json
 
-# Renders y clips de vídeo pesados (se generan localmente)
-output/*.mp4
-output/*.mkv
-output/*.txt
-output/*.png
-clips/*.mp4
-clips/*.mkv
-clips/*.png
-clips/**/*.mp4
+# Renders, clips y artefactos multimedia generados (se generan localmente, solo código en git)
+**/*.mp4
+**/*.mkv
+**/*.webm
+**/*.wav
+**/*.raw.wav
+**/clips/
+**/output/
+**/tarjetas/*.png
+**/slides-png/
+**/preview/
+**/preview_v2/
+**/*.pptx
+**/*.pdf
 downloads/
 
-# Audios binarios sintetizados (los guiones JSON sí se suben)
-audio/*.wav
-audio/*.raw.wav
+# Builds de Slidev / Node
+slidev/node_modules/
+slidev/dist/
 
 # Cachés y temporales de Python y Blender
 __pycache__/

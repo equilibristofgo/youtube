@@ -1,0 +1,51 @@
+# Ejemplo minimalista SIN bloques (`blocks:` omitido por completo).
+# Ideal para charlas técnicas, vídeos cortos o tutoriales libres.
+# Uso: uv run python render_deck.py examples/charla_tecnica_sin_bloques.yaml
+
+meta:
+  title: "Arquitectura de Agentes MCP en Producción"
+  subtitle: "Ejemplo de presentación libre sin barra de bloques superior"
+  author: "Canal Técnico"
+  footer: "ARQUITECTURA MCP · PRESENTACIÓN SIN BLOQUES"
+  theme: "dark"
+  reserve_pip: false
+
+slides:
+  - layout: cover_hero
+    kicker: "SESIÓN TÉCNICA · SIN ÍNDICE DE BLOQUES"
+    tags:
+      - "Golang 1.24"
+      - "Model Context Protocol"
+      - "Baja Latencia"
+    stats:
+      - { kicker: "LATENCIA P99", value: "4.2 ms", tone: "emerald", caption: "Transporte stdio local" }
+      - { kicker: "MEMORIA RSS",  value: "18 MB",  tone: "cyan",    caption: "Binario estático único" }
+      - { kicker: "DEPENDENCIAS", value: "0 runtime", tone: "purple", caption: "Despliegue directo" }
+
+  - layout: code_and_cards
+    kicker: "IMPLEMENTACIÓN DEL SERVIDOR"
+    title: "Registro declarativo de herramientas con tipado estricto"
+    subtitle: "Todo el alto de la diapositiva queda libre al no definir bloques"
+    code:
+      filename: "cmd/mcp-server/main.go"
+      highlight_lines: [5, 6]
+      snippet: |
+        package main
+
+        func main() {
+            srv := mcp.NewServer("telemetry-node", "1.0.0")
+            srv.RegisterTool("read_sensor", ReadSensorHandler)
+            srv.ServeStdio()
+        }
+    cards:
+      - badge: "SIMPLICIDAD"
+        title: "Un binario sin contenedores pesados"
+        tone: "cyan"
+        bullets:
+          - ["Arranque instantáneo:", "el cliente IDE levanta el proceso bajo demanda."]
+          - ["Fácil de auditar:", "permisos acotados por herramienta expuesta."]
+      - badge: "OBSERVABILIDAD"
+        title: "Trazas limpias en stderr"
+        tone: "emerald"
+        bullets:
+          - ["Canal separado:", "stdout reservado para JSON-RPC y stderr para logs."]
