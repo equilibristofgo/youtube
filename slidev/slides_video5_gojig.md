@@ -66,7 +66,7 @@ transition: slide-left
 transition: slide-left
 ---
 
-<div class="slide-kicker">TRÁFICO REAL CAPTURADO 1 / 2 · CONTINUE.DEV ↔ OVMS-TOOL-PROXY (:8001)</div>
+<div class="slide-kicker">TRÁFICO REAL CAPTURADO 1 / 3 · CONTINUE.DEV ↔ OVMS-TOOL-PROXY (:8001)</div>
 
 # De JSON Crudo de Qwen 7B a `tool_call` Validada (0 MB VRAM)
 
@@ -120,7 +120,50 @@ transition: slide-left
 transition: slide-left
 ---
 
-<div class="slide-kicker">TRÁFICO REAL CAPTURADO 2 / 2 · CONTINUE.DEV ↔ BINARIO gojig MCP (STDIO)</div>
+<div class="slide-kicker">TRÁFICO REAL CAPTURADO 2 / 3 · POR DENTRO DEL MCP gojig (API ↔ GUARDARRAÍLES)</div>
+
+# Logs Internos: 0 Tokens... ¡Hasta Que un Guardarraíl Falla!
+
+<div class="grid grid-cols-12 gap-4 mt-4">
+  <div class="col-span-7 rounded-xl border border-cyan-400/60 bg-slate-950/90 p-4">
+    <div class="text-xs font-bold tracking-widest text-cyan-400 mb-2">LOG INTERNO DE gojig -serve-mcp (ORDEN CRONOLÓGICO)</div>
+
+```log
+[0 TOKENS]  Fase 1: gopls ubica Duck en duck.go + duck_test.go
+[API LLM#2] POST :8000/v1/chat/completions (solo contrato mínimo)
+[0 TOKENS]  patch.go aplica parche + goimports + gofmt
+[0 TOKENS]  Guardarraíl: gopls ✓  go vet ✓  ruleguard ✓
+[0 TOKENS]  Guardarraíl: go test -race ./... -> FAIL / PASS
+[SI FALLA]  POST :8000/v1/chat/completions (Retry con error exacto)
+[0 TOKENS]  Re-validación completa -> 4/4 PASS (VERDE)
+```
+
+  </div>
+  <div class="col-span-5 rounded-xl border border-amber-400/60 bg-slate-950/90 p-4 flex flex-col justify-between">
+    <div>
+      <div class="text-xs font-bold tracking-widest text-amber-400 mb-3">¿POR QUÉ VÍA API? (LOCAL O REMOTA)</div>
+      <ul class="text-xs text-slate-200 space-y-2.5 leading-relaxed">
+        <li><strong class="text-sky-300">Harnesses de pago</strong> (Antigravity, Cursor, Claude Code) ya hacen esta orquestación por dentro.</li>
+        <li><strong class="text-emerald-300">Si vas por API</strong> (local con OVMS/Ollama o remota), el LLM solo genera texto: necesita un arnés.</li>
+        <li><strong class="text-amber-300">Responsabilidad clara:</strong> el LLM genera/corrige código; los guardarraíles Go validan a 0 tokens y devuelven el error exacto si falla.</li>
+      </ul>
+    </div>
+    <div class="mt-3 rounded-lg bg-slate-900/90 border border-emerald-500/40 px-3 py-2 text-xs text-emerald-300 font-mono">
+      IDE → API #1 → MCP → [Go ↔ API #2] → IDE
+    </div>
+  </div>
+</div>
+
+<div class="deck-footer">
+  <span>ARNÉS ABIERTO: github.com/equilibristofgo/gojig · COMPATIBLE CON CUALQUIER API OPENAI</span>
+  <span>EL LLM GENERA · EL COMPILADOR GO VALIDA Y REBOTA ERRORES</span>
+</div>
+
+---
+transition: slide-left
+---
+
+<div class="slide-kicker">TRÁFICO REAL CAPTURADO 3 / 3 · CONTINUE.DEV ↔ BINARIO gojig MCP (STDIO)</div>
 
 # El Contrato MCP: 1 Línea Entra, 50 Líneas Verificadas Salen
 

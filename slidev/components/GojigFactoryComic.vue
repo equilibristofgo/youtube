@@ -64,12 +64,12 @@ function isFinished() {
 <template>
   <div class="factory-stage">
     <div class="comic-header">
-      <div class="comic-badge">MCP STDIO · FACTORÍA DETERMINISTA</div>
+      <div class="comic-badge">MCP STDIO · ARNÉS ABIERTO PARA APIS LOCALES O REMOTAS</div>
       <h1 class="comic-title">
         DENTRO DE LA FÁBRICA <span class="gojig-word">gojig</span>
       </h1>
       <p class="comic-sub">
-        Cómo un parche crudo de <strong>Qwen 7B INT4</strong> atraviesa las 11 herramientas de Go hasta salir verificado
+        Cómo un parche generado vía <strong>API (Qwen 7B INT4)</strong> atraviesa las 11 herramientas de Go hasta salir verificado
       </p>
     </div>
 
@@ -111,7 +111,7 @@ function isFinished() {
         <rect x="36" y="274" width="928" height="28" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="3" />
         <g v-for="i in 22" :key="i">
           <circle
-            :cx="56 + ((i * 42 + elapsed * 75) % 888)"
+            :cx="56 + ((i * 42 + elapsed * 42) % 888)"
             cy="288"
             r="6"
             fill="#0f172a"

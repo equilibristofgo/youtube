@@ -1,0 +1,370 @@
+[
+  {
+    "id": "s00_prologo",
+    "speaker": "narrator",
+    "visual_type": "starwars",
+    "bumper_before": null,
+    "micro_before": null,
+    "text": "Episodio cinco: El Despertar de los Guardarraíles. Hace no mucho tiempo, en un repositorio no tan lejano, la galaxia del software sucumbió ante la fuerza bruta de los contextos gigantes. Pero en los confines del código abierto, la resistencia de Golang presenta Gojig: un arnés determinista y servidor MCP escrito en Go puro, uniendo un modelo local de siete billones de parámetros con las once herramientas del compilador."
+  },
+  {
+    "id": "s01_intro_factoria",
+    "speaker": "narrator",
+    "visual_type": "factory_comic",
+    "bumper_before": "bumper_01_factoria",
+    "micro_before": null,
+    "text": "Bienvenidos a Equilibristas de Golang. Hoy abrimos el capó de Gojig, nuestro servidor MCP en Go puro. Si usas harnesses de pago como Antigravity, Cursor o Claude Code, toda esta orquestación ya viene empaquetada por dentro. Pero cuando trabajas contra una API abierta, ya sea un modelo local de siete billones de parámetros o una API remota, el modelo solo sabe escupir texto. Necesita un arnés. En esta factoría, cada parche que genera el modelo atraviesa once herramientas deterministas de Go: gopls, AST, goimports, go vet, detector de carreras, paredes ruleguard y mutation testing. Cero tokens mientras todo va bien, y bisturí exacto cuando algo falla."
+  },
+  {
+    "id": "s02_slide_resumen",
+    "speaker": "narrator",
+    "visual_type": "image",
+    "image": "05-post/tarjetas/slide_resumen_gojig_1080p.png",
+    "bumper_before": null,
+    "micro_before": null,
+    "text": "Aquí tenéis el mapa completo de Gojig: once herramientas de Go divididas en tres bloques. Contexto y AST a cero tokens, memoria y runtime antes de producción, y el Embudo de arquitectura con ruleguard y mutation testing. Todo corriendo sobre Qwen dos punto cinco Coder siete be en una Intel Arc B580 de doce gigabytes, conectado a Continue mediante nuestro micro proxy en Go."
+  },
+  {
+    "id": "s03_tool_01_gopls",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_01_gopls_1080p.mp4",
+    "bumper_before": "bumper_02_11_tools",
+    "micro_before": "01 / 11 · gopls (LSP y Rename Zero-Token)",
+    "text": "Herramienta uno: gopls. En vez de pedirle al modelo que lea todo el proyecto para renombrar un struct, gopls localiza cada referencia real del árbol sintáctico y genera el diff exacto en todos los archivos y tests en milisegundos, gastando cero tokens de inteligencia artificial."
+  },
+  {
+    "id": "s03_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 01 // gopls vs. grep de LLM",
+    "text": "Un detalle enorme, Jose: renombrar con un LLM en proyectos grandes suele dejar referencias olvidadas o romper otros paquetes."
+  },
+  {
+    "id": "s03_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // 0 tokens en refactors estructurales",
+    "text": "Exacto, Jarvis. Si el compilador ya sabe hacer un rename perfecto en milisegundos, gastar tokens en eso es tirar el dinero."
+  },
+  {
+    "id": "s04_tool_02_ast_types",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_02_ast_types_1080p.mp4",
+    "micro_before": "02 / 11 · go/parser + go/types (AST y MissingMethod)",
+    "text": "Herramienta dos: go parser y go types de la librería estándar. Con ellos hacemos dos trucos: colapsamos cuerpos de paquetes hermanos para inyectar solo firmas exportadas, y usamos MissingMethod para detectar al instante qué método falta en una interfaz y generar su firma exacta a cero tokens."
+  },
+  {
+    "id": "s04_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 02 // Contratos exactos sin alucinaciones",
+    "text": "Y eso elimina uno de los fallos más frecuentes de un siete be: inventarse parámetros o métodos que no existen."
+  },
+  {
+    "id": "s04_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Contexto quirúrgico en memoria",
+    "text": "Tal cual. En Pet Clinic solo con inyectar estos esqueletos AST redujimos más de un sesenta por ciento el gasto de tokens."
+  },
+  {
+    "id": "s05_tool_03_goimports",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_03_goimports_1080p.mp4",
+    "micro_before": "03 / 11 · goimports + gofmt (Higiene Automática)",
+    "text": "Herramienta tres: goimports y gofmt. Un modelo pequeño suele olvidar un import o dejar otro huérfano, lo que rompe la compilación en Go. En vez de gastar otra ronda de inferencia, patch punto go pasa goimports automáticamente tras cada parche, limpia los imports y deja el formato canónico."
+  },
+  {
+    "id": "s05_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 03 // Adiós a las rondas tontas de imports",
+    "text": "Muchos agentes queman una llamada completa al modelo solo porque faltaba importar time o sobraba strings."
+  },
+  {
+    "id": "s05_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Formato canónico determinista",
+    "text": "Aquí eso no pasa nunca: cada parche sale ya formateado y con los imports resueltos antes siquiera de compilar."
+  },
+  {
+    "id": "s06_tool_04_go_vet",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_04_go_vet_1080p.mp4",
+    "micro_before": "04 / 11 · go vet (Defectos Semánticos)",
+    "text": "Herramienta cuatro: go vet. Cuidado con confiar solo en que compile: este contador pasa go build en verde mientras copia un sync Mutex por valor y filtra un context WithCancel. Go vet caza ambos defectos antes de los tests y obliga a corregirlo con puntero y CancelFunc."
+  },
+  {
+    "id": "s06_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 04 // Que compile no significa que funcione",
+    "text": "Copiar un mutex por valor compila sin quejarse, pero deja la exclusión mutua completamente rota en producción."
+  },
+  {
+    "id": "s06_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Primera red semántica",
+    "text": "Por eso go vet corre siempre en Fase tres de Gojig: para cazar bombas silenciosas antes de lanzar los tests."
+  },
+  {
+    "id": "s07_tool_05_ssa_nilness",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_05_ssa_nilness_1080p.mp4",
+    "micro_before": "05 / 11 · SSA nilness (Punteros Nulos Estáticos)",
+    "text": "Herramienta cinco: análisis SSA nilness. Acceder a un campo justo dentro de la rama donde el puntero es nulo suele pasar desapercibido hasta producción. El analizador nilness construye el grafo SSA y demuestra matemáticamente la desreferencia nula antes siquiera de ejecutar un solo test."
+  },
+  {
+    "id": "s07_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 05 // Demostración matemática sin tests",
+    "text": "Lo potente de SSA es que no necesita que exista un test para esa rama de error: lo prueba sobre el grafo."
+  },
+  {
+    "id": "s07_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Cero panics en ramas de error",
+    "text": "Y como corre en memoria sobre golang org x tools, nos cuesta milisegundos y evita panics muy feos."
+  },
+  {
+    "id": "s08_tool_06_fieldalignment",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_06_fieldalignment_1080p.mp4",
+    "micro_before": "06 / 11 · fieldalignment (Padding 64-bit)",
+    "text": "Herramienta seis: fieldalignment. Los modelos ordenan los campos de un struct por lectura, no por alineación de sesenta y cuatro bits. Reordenando los mismos tres campos bajamos de veinticuatro a dieciséis bytes por instancia: un treinta y tres por ciento menos de memoria RAM gratis."
+  },
+  {
+    "id": "s08_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 06 // Eficiencia invisible en structs",
+    "text": "Un ahorro del treinta y tres por ciento por instancia se nota muchísimo cuando manejas millones de eventos en memoria."
+  },
+  {
+    "id": "s08_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Auditoría automática de layout",
+    "text": "Sin pedirle al modelo que piense en alineación de CPU: Gojig te avisa solo cuando un struct desperdicia bytes."
+  },
+  {
+    "id": "s09_tool_07_race_leaks",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_07_race_leaks_1080p.mp4",
+    "micro_before": "07 / 11 · go test -race + Fugas de Goroutines",
+    "text": "Herramienta siete: detector de carreras y fugas de goroutines. Mirad esta trampa: go test normal da verde, pero veinte goroutines escriben a la vez en el mismo entero. Al activar menos race salta la colisión exacta, y Gojig guía la corrección hacia sync atomic verificando cero goroutines fugadas."
+  },
+  {
+    "id": "s09_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 07 // La trampa de la concurrencia",
+    "text": "En concurrencia un test verde sin menos race es una falsa sensación de seguridad."
+  },
+  {
+    "id": "s09_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Cero data races en Online Store",
+    "text": "Totalmente. En Online Store nos salvó con veinte compradores simultáneos sobre el mismo inventario, sin una sola sobreventa."
+  },
+  {
+    "id": "s10_tool_08_delve",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_08_delve_1080p.mp4",
+    "micro_before": "08 / 11 · Delve rpc2 (Snapshots de Runtime)",
+    "text": "Herramienta ocho: Delve por RPC. Cuando falla un test lógico, en vez de llenar el código de prints, nuestra herramienta MCP go debug snapshot pone un breakpoint efímero sin bloquear, captura en un disparo que discount vale cero por división entera, y se lo entrega directo al modelo."
+  },
+  {
+    "id": "s10_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 08 // Debugging quirúrgico sin prints",
+    "text": "Ver las variables locales reales en la línea del fallo ahorra rondas enteras de adivinación."
+  },
+  {
+    "id": "s10_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Foto de memoria en un disparo",
+    "text": "Sí, es como sentar al modelo delante del depurador una décima de segundo y cerrarlo automáticamente con timeout."
+  },
+  {
+    "id": "s11_tool_09_ruleguard",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_09_ruleguard_1080p.mp4",
+    "micro_before": "09 / 11 · ruleguard + golangci-lint (Paredes AST)",
+    "text": "Herramienta nueve: ruleguard y golangci-lint, el corazón de nuestro Embudo. En lugar de meter doscientas líneas de arquitectura en el prompt, escribimos reglas AST dinámicas en punto clef. Cuestan cero tokens mientras el modelo lo haga bien, y si cae en un switch monolítico le prescriben el patrón Strategy."
+  },
+  {
+    "id": "s11_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 09 // Cero tokens hasta que violas la pared",
+    "text": "Esa es la diferencia clave frente a los ficheros gigantes de reglas en markdown: aquí el compilador no olvida."
+  },
+  {
+    "id": "s11_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Arquitectura verificable en cada commit",
+    "text": "Y puedes inyectar nuevas reglas sobre la marcha con nuestra herramienta MCP go add style rule sin recompilar nada."
+  },
+  {
+    "id": "s12_tool_10_gremlins",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_10_gremlins_1080p.mp4",
+    "micro_before": "10 / 11 · gremlins (Mutation Testing)",
+    "text": "Herramienta diez: gremlins para mutation testing. Un test débil puede dar cien por cien de cobertura sin validar nada. Gremlins muta el código en ciento veinte milisegundos, cambia un decremento por un incremento, y si el test sigue en verde, destapa mutantes vivos."
+  },
+  {
+    "id": "s12_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 10 // Contra los tests cosméticos",
+    "text": "A los modelos les encanta escribir tests que pasan fácil pero no comprueban el estado final."
+  },
+  {
+    "id": "s12_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Eficacia real, no cobertura falsa",
+    "text": "En la máquina de chicles gremlins mutó Count menos menos a Count más más y el test seguía verde. Eso te abre los ojos."
+  },
+  {
+    "id": "s13_tool_11_fuzz_escape",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_tool_11_fuzz_escape_1080p.mp4",
+    "micro_before": "11 / 11 · go test -fuzz + Escape Analysis",
+    "text": "Y herramienta once: fuzzing nativo y análisis de escape. En dos segundos go test menos fuzz lanza más de dos millones y medio de entradas mutadas contra nuestro parser buscando panics, y gcflags menos m nos canta qué variables escapan al heap y cuáles se quedan en el stack."
+  },
+  {
+    "id": "s13_r_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "REFLEXIÓN 11 // Dos millones y medio de pruebas en 2 s",
+    "text": "Todo nativo en el toolchain de Go, sin instalar frameworks externos ni depender de la nube."
+  },
+  {
+    "id": "s13_r_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // El arsenal completo de Gojig",
+    "text": "Ese es el superpoder de Go: estas once herramientas forman un arnés implacable para cualquier modelo local."
+  },
+  {
+    "id": "s14_continue_gojig_live",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_continue_gojig_live_1080p.mp4",
+    "bumper_before": "bumper_03_continue_mcp",
+    "micro_before": null,
+    "text": "Ahora vamos a ver todo junto funcionando en vivo dentro de VS Code Web con Continue y el binario real de Gojig. A la derecha partimos de un archivo duck punto go casi vacío, de apenas seis líneas. A la izquierda le pedimos a Qwen siete be que invoque implement go feature. Sin tocar nada a mano, Gojig toma el control por MCP, aplica el patrón Strategy, pasa gopls y los tests, y transforma esas seis líneas en cincuenta líneas idiomáticas de Go verificadas en verde."
+  },
+  {
+    "id": "s15_duck_xray_zoom",
+    "speaker": "narrator",
+    "visual_type": "duck_xray",
+    "micro_before": "RAYOS X · Ida y vuelta real en duck.go (8 pasos)",
+    "text": "Pongamos rayos X a lo que acaba de pasar por debajo en ocho pasos, viendo exactamente dónde entra la API y dónde mandan los guardarraíles. Paso uno: como vamos por API, Continue envía el prompt del usuario junto al catálogo de veintiocho herramientas MCP al puerto ocho mil uno. Paso dos: Qwen siete be decide invocar Gojig y nuestro proxy Go valida el esquema en CPU con cero megas extra de VRAM. Paso tres: Continue lanza el binario Gojig por stdio mediante JSON-RPC. Paso cuatro, cero tokens: dentro del MCP, gopls ubica duck punto go y extrae el contrato real de duck test punto go sin leer todo el repositorio. Paso cinco, aquí sí se gastan tokens: el propio Gojig llama por dentro a la API del modelo pasándole solo ese contexto mínimo para que genere el patrón Strategy. Paso seis, de vuelta a cero tokens: goimports, gopls, go vet, ruleguard y go test auditan el parche generado. Paso siete, la clave del bucle: es cero tokens... hasta que algo falla. Si salta un error de compilación, una regla de arquitectura o un test en rojo, Gojig rebota ese error exacto a la API del modelo para corregir solo esa línea y vuelve a validar. Y paso ocho: solo cuando todo está en verde, Gojig devuelve isError false y actualiza duck punto go en VS Code."
+  },
+  {
+    "id": "s15b_json_proxy",
+    "speaker": "narrator",
+    "visual_type": "image",
+    "image": "05-post/tarjetas/slide_json_proxy_1080p.png",
+    "micro_before": "TRÁFICO REAL 1 / 3 · IDE ↔ API #1 (:8001)",
+    "text": "Veamos las evidencias reales de ese tráfico. Primero, la llamada inicial desde Continue hacia la API local. A la izquierda, Qwen siete be devuelve la petición de herramienta en JSON plano. A la derecha, ovms tool proxy la promociona al formato estándar tool calls de OpenAI y valida el esquema con eval ok true antes de que Continue lance el MCP."
+  },
+  {
+    "id": "s15b2_logs_internos",
+    "speaker": "narrator",
+    "visual_type": "image",
+    "image": "05-post/tarjetas/slide_logs_internos_gojig_1080p.png",
+    "micro_before": "TRÁFICO REAL 2 / 3 · Logs Internos gojig (API ↔ Guardarraíles)",
+    "text": "Y aquí tenéis lo que ocurre dentro del propio binario Gojig en orden cronológico. Primero, cero tokens con gopls para ubicar el archivo y sus tests. Segundo, llamada HTTP interna del MCP a la API del LLM para generar el parche. Tercero, cascada de guardarraíles a cero tokens: goimports, go vet, ruleguard y go test con detector de carreras. Si cualquiera falla, se dispara un reintento por API enviando únicamente el error exacto del compilador. Los harnesses de pago como Antigravity ya hacen esta orquestación de fábrica; Gojig la pone en tus manos para cualquier API local o remota."
+  },
+  {
+    "id": "s15c_json_mcp",
+    "speaker": "narrator",
+    "visual_type": "image",
+    "image": "05-post/tarjetas/slide_json_mcp_1080p.png",
+    "micro_before": "TRÁFICO REAL 3 / 3 · Continue ↔ gojig MCP (stdio)",
+    "text": "Y esta es la tercera pieza: el contrato JSON-RPC dos punto cero por stdio entre Continue y el binario compilado de Gojig. A la izquierda entra una sola línea con la intención de negocio. A la derecha, tras completar toda la ida y vuelta interna, Gojig responde con isError false y cincuenta líneas de Go idiomático verificadas."
+  },
+  {
+    "id": "s15d_macro_jarvis",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "MACRO-REFLEXIÓN // El baile API ↔ Guardarraíles",
+    "text": "Fijaos en la arquitectura completa que acabamos de destripar, Jose. El LLM vía API tiene una única responsabilidad: generar o corregir código cuando se le pide. Los guardarraíles en Go validan a cero tokens y, si algo rompe, le devuelven el diagnóstico exacto del compilador para un reintento quirúrgico."
+  },
+  {
+    "id": "s15e_macro_jose",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Tu propio arnés abierto para cualquier API",
+    "text": "Exacto, Jarvis. Los harnesses de pago como Antigravity ya hacen su magia por dentro, pero si trabajas contra APIs locales o remotas, Gojig te da ese mismo arnés abierto y determinista. Cambias de modelo o de IDE mañana y tus once guardarraíles siguen intactos."
+  },
+  {
+    "id": "s16_embudo_gof_escalado",
+    "speaker": "narrator",
+    "visual_type": "clip",
+    "clip": "05-post/clips/clip_mcp_embudo_live_1080p.mp4",
+    "bumper_before": "bumper_04_embudo_escalado",
+    "micro_before": null,
+    "text": "Con esta misma arquitectura hemos completado los doce patrones de Head First Design Patterns con cero falsos positivos, y escalado a dos aplicaciones reales multi-paquete: Pet Clinic y Online Store con veinte compradores concurrentes bajo menos race y cien por cien en gremlins. Al inyectar contratos de paquetes hermanos bajamos el gasto de tokens un noventa y dos por ciento. Y aquí va la lección más honesta de exprimir doce gigabytes de VRAM: probamos a apagar Clef Flash para subir al modelo de catorce be, pero en sesiones encadenadas saltaba out of resources en OpenCL. El ganador real del día a día en doce gigas es Qwen siete be solo con el Embudo determinista."
+  },
+  {
+    "id": "s17_jarvis_q1",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "bumper_before": "bumper_05_debate_jarvis",
+    "subtitle": "PREGUNTA 01 // ¿Por qué escribir Gojig en Go nativo?",
+    "text": "Impresionante despliegue, Jose. Sin embargo, el protocolo MCP nació rodeado de SDKs en TypeScript y Python. ¿Qué ventaja real justifica construir Gojig íntegramente en Go nativo?"
+  },
+  {
+    "id": "s18_jose_a1",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Binario único y acceso al compilador en memoria",
+    "text": "Principalmente dos cosas, Jarvis: un binario estático que arranca en milisegundos gestionando JSON-RPC por stdio con goroutines, y sobre todo acceso directo en memoria a go parser, go types, nilness y fieldalignment. En lugar de parsear salidas de consola con expresiones regulares frágiles, hablamos el idioma nativo del compilador."
+  },
+  {
+    "id": "s19_jarvis_q2",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "PREGUNTA 02 // ¿Cómo evitar bucles infinitos de reparación?",
+    "text": "Comprendo. Pero al imponer once guardarraíles tan estrictos a un modelo local de siete billones de parámetros, ¿no corres el riesgo de atraparlo en bucles infinitos de autocorrección?"
+  },
+  {
+    "id": "s20_jose_a2",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "JOSE // Parches fuzzy, Stagnation Breaker y Git Rollback",
+    "text": "Por eso tenemos tres redes de seguridad: parches tolerantes a espacios en patch punto go, un stagnation breaker que corta en seco si el mismo error se repite dos rondas seguidas, y transacciones Git automáticas con rollback limpio. Si no llega al cien por cien en verde, tu repositorio nunca queda roto."
+  },
+  {
+    "id": "s21_cierre",
+    "speaker": "narrator",
+    "visual_type": "outro",
+    "bumper_before": null,
+    "micro_before": null,
+    "text": "En resumen, equilibristas: los modelos de lenguaje son geniales para razonar intenciones, pero pésimos compiladores. Rodead a un siete be local de herramientas deterministas y tendréis ingeniería verificable a cero euros de API. Tenéis todo el código en equilibristofgo barra gojig y las once demos en quince golang tools. En el próximo episodio abriremos la parte dos con llama cpp Vulkan y evaluadores en CPU como Ranger Mini. ¡Nos vemos en el siguiente código!"
+  }
+]
