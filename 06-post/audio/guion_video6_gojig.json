@@ -1,0 +1,121 @@
+[
+  {
+    "id": "s00_radar_intro",
+    "speaker": "narrator",
+    "visual_type": "radar_intro",
+    "subtitle": "Episodio 06 · Campo Minado Legacy + Jig de Precisión",
+    "text": "Episodio seis. Campo minado legacy. En el episodio anterior demostramos que un modelo local en doce gigas de memoria puede escribir Go sin alucinar en proyectos pequeños. Hoy abrimos un repositorio real de producción con siete años de historia, cincuenta y un mil líneas de código y quinientas cincuenta y cinco minas ocultas. Bienvenidos al taller de precisión de gojig."
+  },
+  {
+    "id": "s01_jose_bienvenida",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "micro_before": "EPISODIO 06 // DEL SANDBOX A 51.000 LÍNEAS LEGACY",
+    "subtitle": "Jose · De sandboxes de 3 archivos a TwiN/gatus",
+    "text": "Hola equilibristas de Golang. En el vídeo cinco visteis cómo gojig convertía un archivo vacío en código verificado con once guardarraíles. Pero en el mundo real casi nunca empiezas desde cero. Hoy metemos nuestro servidor MCP en un proyecto open source real, TwiN gatus, con doscientos veinticuatro archivos y mil setecientos doce commits, sin salirnos de nuestra Intel Arc B580 de doce gigas."
+  },
+  {
+    "id": "s02_jarvis_reto_12gb",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "micro_before": "ACTO 1 // 12 GB VRAM: LLAMA.CPP VULKAN VS OPENVINO",
+    "subtitle": "Jarvis · El primer obstáculo: quitar el proxy y sobrevivir en 12 GB",
+    "text": "Primer ajuste en el taller antes de tocar una sola línea de código. En el episodio cinco dependíamos de OpenVINO y de nuestro micro proxy en Go porque Qwen dos punto cinco devolvía las herramientas como texto plano. ¿Podemos simplificar el stack completo pasando a llama punto cpp con Vulkan y Qwen tres punto cinco de nueve mil millones de parámetros?"
+  },
+  {
+    "id": "s03_slide_vulkan_vs_ovms",
+    "speaker": "narrator",
+    "visual_type": "slide_img",
+    "asset": "slide_01_vulkan_vs_ovms_1080p.png",
+    "subtitle": "Cara a cara real en Intel Arc B580 (12 GB VRAM)",
+    "text": "Hicimos la prueba cara a cara en la misma gráfica de doce gigas. Primero descargamos el modelo oficial de OpenVINO para Qwen tres punto cinco con la versión dos mil veintiséis punto cinco de OVMS, incluso limitando la caché a tres gigas. Resultado: al cargar el pipeline completo de visión y lenguaje sobre OpenCL, crashea al arrancar con error de falta de recursos antes de generar un solo token. En cambio, el mismo Qwen tres punto cinco en formato GGUF de solo texto bajo llama punto cpp con Vulkan arranca en catorce segundos, cabe al cien por cien en la GPU, entrega ciento catorce tokens por segundo de lectura y veintitrés de generación, y con soporte nativo de llamadas en XML elimina por completo la necesidad del proxy."
+  },
+  {
+    "id": "s04_jose_sin_proxy",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "Jose · Un solo docker compose y adiós proxy",
+    "text": "Esto simplifica muchísimo la arquitectura. Ahora todo se levanta con un único comando make up qwen35 9b desde nuestro docker compose unificado, sin proxy intermedio y con tool calls nativas limpias. Y con el taller preparado, es hora de abrir el campo minado de TwiN gatus."
+  },
+  {
+    "id": "s05_slide_busqueda_3_niveles",
+    "speaker": "narrator",
+    "visual_type": "slide_img",
+    "asset": "slide_02_busqueda_3_niveles_1080p.png",
+    "micro_before": "ACTO 2 // BÚSQUEDA QUIRÚRGICA EN 3 NIVELES (0 TOKENS)",
+    "subtitle": "Nivel 0 (Workspace) · Nivel 1 (Discover) · Nivel 2 (AST externo)",
+    "text": "En un repositorio de cincuenta y un mil líneas no puedes meter el código entero en la ventana de contexto de doce gigas. Por eso gojig ejecuta una búsqueda quirúrgica en tres niveles a cero tokens y cero memoria de vídeo. En el nivel cero, BM25 y trigramas sobre el árbol sintáctico localizan los cinco símbolos relevantes de AlertProvider sin leer los doscientos veinticuatro archivos. En el nivel uno, descubre librerías open source filtrando licencias permisivas. Y en el nivel dos, extrae las firmas exactas del código fuente de dependencias externas como TwiN logr o Fiber versión dos, evitando que el modelo alucine métodos inexistentes."
+  },
+  {
+    "id": "s06_clip_gatus_cli",
+    "speaker": "narrator",
+    "visual_type": "video_clip",
+    "asset": "clip_gatus_phase2_1080p.mp4",
+    "subtitle": "Demo real en VS Code Web sobre TwiN/gatus (224 archivos)",
+    "text": "Aquí lo vemos en vivo sobre TwiN gatus en VS Code Web. Sin tocar la GPU, gojig inspecciona el workspace, extrae los contratos reales de Fiber y logr en menos de un segundo, analiza siete años de historial en Git y congela el estado inicial del repositorio. Todo determinista, en Go puro, antes de gastar un solo token de inferencia."
+  },
+  {
+    "id": "s07_slide_5_golpes",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "Jarvis · Los 5 golpes de realidad al pasar de 3 a 224 archivos",
+    "text": "Pero seamos completamente honestos. Al sacar gojig de los sandboxes limpios y soltarlo en cincuenta y un mil líneas reales, se rompieron cinco cosas al instante: los contratos de paquetes hermanos crecieron a cincuenta y un kilobytes y desbordaron el contexto, el guardrail de interfaces encontró doscientos treinta y un falsos positivos fuera del paquete editado, golangci-lint truncaba el baseline a cincuenta errores, y el límite de mil veinticuatro tokens cortaba archivos largos por la mitad. Arreglamos los cinco fallos en Go puro con presupuesto de seis kilobytes y alcance estricto al paquete tocado."
+  },
+  {
+    "id": "s08_slide_mineria_git",
+    "speaker": "narrator",
+    "visual_type": "slide_img",
+    "asset": "slide_03_mineria_git_1080p.png",
+    "micro_before": "ACTO 3 // CALIBRE DE PRECISIÓN: GIT PROPONE, EL HUMANO DECIDE",
+    "subtitle": "go_mine_conventions · 1.712 commits analizados en 0,22 segundos",
+    "text": "En un repositorio de siete años conviven estilos de distintas épocas. Con nuestro nuevo calibre de precisión, go mine conventions cruza el árbol sintáctico con mil setecientos doce commits en doscientos veinte milisegundos. El hallazgo estrella salta a la vista: el proyecto usa TwiN logr en doscientos diez lugares y solo queda un único log punto Printf olvidado en watchdog alerting punto go, línea cincuenta y siete. Además selecciona automáticamente un archivo real como ejemplo canónico para guiar al modelo solo si llega a violar la regla."
+  },
+  {
+    "id": "s09_slide_shrinking_baseline",
+    "speaker": "narrator",
+    "visual_type": "slide_img",
+    "asset": "slide_04_shrinking_baseline_1080p.png",
+    "micro_before": "ACTO 4 // DESACTIVACIÓN DE MINAS: SHRINKING BASELINE",
+    "subtitle": "555 minas congeladas → Deuda a 0 → Reglas promovidas",
+    "text": "Ahora llega el corazón del campo minado legacy. Si activas el perfil comunitario de golangci-lint versión dos sobre TwiN gatus, explotan quinientas cincuenta y cinco incidencias heredadas. Con go baseline snapshot las congelamos todas en un archivo baseline punto json usando huellas sintácticas inmunes a cambios de número de línea. El código viejo deja de bloquear el pipeline, cualquier violación nueva se frena en seiscientos veintiocho milisegundos acotando el análisis al paquete tocado —cuarenta veces más rápido que los veinticinco segundos del repo entero— y cada vez que limpias código antiguo, el baseline solo puede encoger."
+  },
+  {
+    "id": "s10_jose_deuda_cero",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "Jose · Cerrando el círculo: structured_logging 1→0 y nilerr 5→0",
+    "text": "Y aquí cerramos el círculo de verdad. Primero migramos ese único log Printf en watchdog alerting punto go a logr Infof, dejando la regla minada en cero excepciones. Después atacamos nilerr, el linter que caza el bug clásico de comprobar un error distinto de nil y devolver nil por descuido: solo quedaban cinco incidencias en todo el proyecto, incluyendo un bug real en sql punto go que tragaba errores de base de datos. Al limpiar las cinco y pasar los tests con detector de carreras, el baseline baja de quinientas cincuenta y cinco a quinientas cincuenta, y promovemos ambas reglas a obligatorias con deuda cero."
+  },
+  {
+    "id": "s11_slide_acto5_summary",
+    "speaker": "narrator",
+    "visual_type": "slide_img",
+    "asset": "slide_05_acto5_summary_hud_1080p.png",
+    "micro_before": "ACTO 5 // CORTE LIMPIO EN VIVO: GET /api/v1/summary",
+    "subtitle": "Feature real en TwiN/gatus + HUD de tokens y guardarraíles",
+    "text": "Con el taller calibrado y las dos reglas promovidas a deuda cero, llega el corte limpio final: añadir una funcionalidad real y visible a TwiN gatus. Creamos el nuevo endpoint GET barra api barra v1 barra summary usando Fiber versión dos y TwiN logr, devolviendo el total de endpoints sanos, caídos y el estado global del servicio. En el monitor vemos el flujo completo: búsqueda de contratos a cero tokens, generación del handler con Qwen tres punto cinco, verificación de tests con detector de carreras en uno coma veintiocho segundos, cero violaciones nuevas sobre el baseline de quinientas cincuenta, y al arrancar gatus en local el endpoint responde HTTP doscientos con el estado real en vivo."
+  },
+  {
+    "id": "s12_slide_ab_benchmark",
+    "speaker": "narrator",
+    "visual_type": "slide_img",
+    "asset": "slide_06_ab_benchmark_1080p.png",
+    "micro_before": "ACTO 6 // EXPERIMENTO A/B Y PRÓXIMO EPISODIO",
+    "subtitle": "Telemetría real traces.jsonl: Zero-Token vs One-Liner vs Full DSL",
+    "text": "Antes de cerrar, medimos con telemetría real si conviene meter las reglas de arquitectura en el prompt inicial. En nuestro experimento A B sobre Qwen tres punto cinco, inyectar el DSL completo de ruleguard dispara el gasto un veintitrés por ciento hasta cuatro mil cincuenta y dos tokens y añade más de cinco segundos de latencia sin mejorar el resultado. El resumen de una línea solo cuesta doscientos cuarenta y cinco tokens extra, y el modo cero tokens más ejemplo canónico al rebotar sigue siendo el punto más eficiente."
+  },
+  {
+    "id": "s13_jarvis_pr_generator",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "Jarvis · Próximo episodio: Generador de PRs Open-Source + Parte 3",
+    "text": "Y una última reflexión: hoy hemos encontrado y verificado arreglos reales sobre un proyecto open source de miles de estrellas. Para no perder nunca ese trabajo, en el próximo episodio construiremos un generador automático de Pull Requests verificados, con rama limpia, tests con detector de carreras y confirmación humana antes de subir nada, cero ruido generado por IA, junto al salto a la Parte tres con OpenAPI, sqlc y documentación viva."
+  },
+  {
+    "id": "s14_jose_despedida",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "Jose · Todo el código en github.com/equilibristofgo/gojig",
+    "text": "Tienes todo el código de la Parte dos, el docker compose para Vulkan y el artículo completo enlazados en la descripción. Si te ha gustado ver cómo un modelo de nueve mil millones sobrevive a cincuenta y un mil líneas de Go legacy sin romper nada, deja un like y nos vemos en el episodio siete para lanzar esos Pull Requests automáticos. Hasta pronto equilibristas."
+  }
+]

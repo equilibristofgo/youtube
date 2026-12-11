@@ -21,7 +21,21 @@
 
 ---
 
-## 2. Linter Genérico de Comunidad dentro del MCP (por defecto, sin configuración manual)
+## 2. Búsqueda Quirúrgica en 3 Niveles sobre un Repo Real (`TwiN/gatus`, 224 archivos / 51k LOC)
+
+*(Nota narrativa: estos mecanismos ya están implementados en `gojig`, pero se quedaron fuera del corte final del Vídeo 5 porque en sandboxes pequeños no se apreciaba su impacto real. En un repo de producción con 224 archivos, 43 providers y 30+ dependencias son imprescindibles para no desbordar la KV-cache en 12 GB.)*
+
+* **Nivel 0 — Búsqueda Relativa e Híbrida en el Workspace (`go_search_relative_code`):**
+  * Combina embeddings locales opcionales con fallback puro en Go (**BM25 + trigramas**).
+  * *Demo en `TwiN/gatus`:* localizar al instante cómo los 43 `alerting/provider/*` validan configuración o construyen peticiones HTTP sin leer los 224 archivos.
+* **Nivel 1 — Descubrimiento Multi-Fuente de Paquetes Open-Source (`go_discover_package`):**
+  * Busca en **Stdlib → `go.mod` local → Awesome-Go → GitHub/GitLab** filtrando por licencias permisivas (MIT, Apache-2.0, BSD) antes de inventar código o meter dependencias dudosas.
+* **Nivel 2 — Inspección AST Quirúrgica de Paquetes Externos (`go_inspect_package`):**
+  * Extrae las firmas exportadas reales desde la caché de módulos Go (p. ej. `github.com/TwiN/logr` o `github.com/gofiber/fiber/v2` en `gatus`) para que el SLM nunca alucine firmas ni parámetros de librerías externas.
+
+---
+
+## 3. Linter Genérico de Comunidad dentro del MCP (por defecto, sin configuración manual)
 
 Actualmente `internal/agent/lint.go` solo dispara `golangci-lint` si el repo ya trae `.golangci.yml`. Para que el MCP aporte valor desde el minuto 0 en cualquier proyecto Go:
 
@@ -37,7 +51,7 @@ Actualmente `internal/agent/lint.go` solo dispara `golangci-lint` si el repo ya 
 
 ---
 
-## 3. Las 3 Evoluciones del Roadmap de `go-clef-agent` (inspiradas en *Agent Harness* / `/deterministify`)
+## 4. Las 3 Evoluciones del Roadmap de `gojig` (inspiradas en *Agent Harness* / `/deterministify`)
 
 ### Evolución 1: `Canonical example: <ruta>` en `ruleguard` (`go_add_style_rule`)
 * Ampliar `AddStyleRule` para aceptar un campo opcional `canonical_example` (ruta a un archivo real del repo que sigue bien el patrón).
@@ -59,7 +73,7 @@ Actualmente `internal/agent/lint.go` solo dispara `golangci-lint` si el repo ya 
 
 ---
 
-## 4. Experimento A/B en Vivo: ¿Aporta pasar `ruleguard` como contexto a Qwen?
+## 5. Experimento A/B en Vivo: ¿Aporta pasar `ruleguard` como contexto a Qwen?
 
 Experimento con telemetría real (`traces.jsonl`) midiendo **tokens totales, latencia y tasa de acierto a la primera** en 3 modos sobre el mismo benchmark:
 
@@ -72,9 +86,10 @@ Experimento con telemetría real (`traces.jsonl`) midiendo **tokens totales, lat
 
 ---
 
-## ✅ Próximos Pasos Técnicos (cuando cerremos el Vídeo 5)
-1. [ ] Implementar modo `CLEF_ENDPOINT=qwen` / opcional en `internal/decision/` y benchmark comparativo `7B + Clef` vs `14B solo` en 12 GB VRAM.
-2. [ ] Integrar perfil embebido de comunidad (`golangci-lint` + `staticcheck`/`errorlint`/`revive`/`gocritic`/`nilerr`/`bodyclose`) en `internal/agent/lint.go`.
-3. [ ] Añadir `canonical_example` a `go_add_style_rule` y `.clef/baseline.json` (*shrinking baseline*).
-4. [ ] Prototipar `go_mine_conventions` sobre un repo Go con historial real (ej. `08_pet_clinic` / `09_online_store` o un repo legacy simulado).
-5. [ ] Correr el experimento A/B (`Zero-Token` vs `DSL completo` vs `One-liner preventivo`) y guardar trazas para las gráficas del Vídeo 6.
+## ✅ Próximos Pasos Técnicos (Vídeo 6 — Repo objetivo: `TwiN/gatus`)
+1. [x] Implementar modo `CLEF_ENDPOINT=slm` / opcional en `internal/decision/` (pendiente benchmark comparativo `7B + Clef` vs `14B solo` en 12 GB VRAM).
+2. [ ] Grabar demo de **Búsqueda en 3 Niveles** (`go_search_relative_code`, `go_discover_package`, `go_inspect_package`) sobre `TwiN/gatus` (224 archivos / 51k LOC).
+3. [ ] Actualizar `golangci-lint` a v2 (Go 1.26) e integrar perfil embebido de comunidad (`minimal`/`standard`/`strict`) + lint acotado a paquetes tocados en `internal/agent/lint.go`.
+4. [ ] Añadir `canonical_example` a `go_add_style_rule` (ej. `alerting/provider/slack/slack.go`) y `.clef/baseline.json` (*shrinking baseline*).
+5. [ ] Prototipar `go_mine_conventions` sobre el historial de 7 años de `TwiN/gatus` (`interface{}` vs `any`, `log` vs `TwiN/logr`, `fmt.Errorf` `%w`, `http.NewRequest`).
+6. [ ] Correr el experimento A/B (`Zero-Token` vs `DSL completo` vs `One-liner preventivo`) y guardar trazas para las gráficas del Vídeo 6.
