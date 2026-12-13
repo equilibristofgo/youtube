@@ -1,0 +1,279 @@
+[
+  {
+    "id": "s00_intro_trilogia",
+    "speaker": "gopher",
+    "visual_type": "xray_intro",
+    "subtitle": "Episodio 07 · Transparencia Total, Documentación Viva y Parte 3",
+    "text": "Episodio siete, capítulo final de la trilogía gojig. Hoy abrimos la caja negra del harness, probamos documentación viva con mecanismo reverso en Antora sobre nueve sandboxes reales y cerramos con contratos OpenAPI, seguridad SQL, escáner de secretos y pull requests verificados.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s00_intro_trilogia.wav",
+    "duration_sec": 17.75
+  },
+  {
+    "id": "s01_jose_apertura",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "Apertura · La paradoja de automatizar demasiado bien",
+    "text": "Muy buenas equilibristas. En el episodio seis soltamos gojig en producción sobre cincuenta mil líneas de código legacy. Pero al acumular veintiún guardarraíles llega un problema real: pierdes de vista qué se ejecuta por debajo. Hoy os dejo con Jarvis y con nuestro nuevo Gopher Equilibrista para abrir la caja negra y rematar la parte tres.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s01_jose_apertura.wav",
+    "duration_sec": 23.125
+  },
+  {
+    "id": "s02_jarvis_caja_negra",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "micro_before": "ACTO 1 // ABRIR LA CAJA NEGRA (0 TOKENS)",
+    "subtitle": "go_explain_harness · Introspección viva sin READMEs obsoletos",
+    "text": "Recibido, Jose. Para resolver la paradoja de la automatización hemos construido go explain harness. No lee documentación estática: inspecciona en vivo los binarios en PATH, el preset de golangci lint, las reglas ruleguard en punto clef, el shrinking baseline, los targets de fuzzing y benchmarks, y al final de cada ejecución imprime un recibo de guardarraíles en una sola línea.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s02_jarvis_caja_negra.wav",
+    "duration_sec": 23.175
+  },
+  {
+    "id": "s03_gopher_dashboard_html",
+    "speaker": "gopher",
+    "visual_type": "gopher_pip_img",
+    "asset": "cap_harness_html.png",
+    "subtitle": "Dashboard HTML autocontenido (-explain-format=html)",
+    "text": "Aquí tenéis la salida real de gojig explain en formato HTML autocontenido. Sin gastar ni un token de modelo, un humano ve en diez segundos las cuatro fases completas: Plan, Apply, la escalera de verificación con fuzzing y escape analysis, y la nueva fase cuatro de entrega. Además se exporta en Markdown, JSON y diagrama Mermaid vivo.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s03_gopher_dashboard_html.wav",
+    "duration_sec": 21.65
+  },
+  {
+    "id": "s04_jarvis_doble_candado",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "Dogfooding · El Doble Candado anti-drift",
+    "text": "Y la pregunta obligada es: se pudrirá este dashboard en dos meses? No, porque gojig se aplica a sí mismo un doble candado. Por un lado, reglas AST propias en punto clef prohíben crear un guardarraíl o playbook sin explicación ni ejemplos. Por otro, nuestros tests de contrato exigen paridad uno a uno entre las diecisiete tools del servidor MCP, el catálogo de introspección y la ayuda del CLI.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s04_jarvis_doble_candado.wav",
+    "duration_sec": 25.275
+  },
+  {
+    "id": "s05_gopher_sandboxes_01_04",
+    "speaker": "gopher",
+    "visual_type": "gopher_stage",
+    "micro_before": "ACTO 2 // MECANISMO REVERSO: LIVING DOCS EN ANTORA",
+    "card_title": "HALLAZGOS REALES: SANDBOXES 01 A 04",
+    "card_bullets": [
+      "01 y 02: flujo incremental completo (100% y 97.2% cobertura)",
+      "02: detectores HTTP + AST parcial en server.go:166 + escape {id}",
+      "03: sync/atomic, WaitGroup, Benchmark* y Test* en knownSymbols",
+      "04: DAG domain -> repo -> service + -coverpkg (38.5% -> 76.9%)",
+      "Enlaces directos a GitHub #L<línea> a 0 tokens"
+    ],
+    "subtitle": "Iteración real sobre 01_task_service, 02_http_api, 03_concurrency y 04_clean_arch",
+    "text": "Para no diseñar la documentación viva en teoría, iteramos los sandboxes reales uno a uno. En el uno y el dos aplicamos el flujo incremental completo: añadimos comentarios en exportados, ejemplos ejecutables y tests, subiendo la cobertura al cien y al noventa y siete por ciento para demostrar cómo desaparecen todos los avisos. A partir del tres y el cuatro dejamos el código intacto para enseñar las brechas reales. Así cazamos rutas HTTP, llaves truncadas con AST parcial, el escape de llaves en Asciidoctor, el filtro coverpkg que subió clean arch de treinta y ocho a setenta y siete por ciento, y enlaces directos a la línea exacta en GitHub.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s05_gopher_sandboxes_01_04.wav",
+    "duration_sec": 41.025
+  },
+  {
+    "id": "s06_jarvis_mecanismo_reverso",
+    "speaker": "jarvis",
+    "visual_type": "jarvis",
+    "subtitle": "Inversión de control MCP -> LLM + Doble Audiencia",
+    "text": "La clave arquitectónica es invertir el control. En vez de pedirle al modelo que documente un repositorio a ciegas, go doc next slice analiza el AST a cero tokens, ordena los paquetes de hoja a raíz y envía una sola unidad acotada con preguntas disparadas por traits reales. Al recibir la respuesta, go doc commit slice ejecuta un dead symbol check: si el modelo alucina una función inexistente, rechaza el guardado. Si pasa, genera páginas Antora para humanos y un repo map compacto para otros LLMs.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s06_jarvis_mecanismo_reverso.wav",
+    "duration_sec": 31.875
+  },
+  {
+    "id": "s07_jose_giro_parte3",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "subtitle": "Punto de inflexión · De documentar a entregar en Parte 3",
+    "text": "Fijaos en lo potente de separar hechos deterministas en partials a cero tokens de la narrativa verificada por hash AST. Con los nueve sandboxes ya compilando en un único portal Antora con cero warnings y buscador offline, vamos a ver el portal en acción y rematar las piezas de entrega de la parte tres.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s07_jose_giro_parte3.wav",
+    "duration_sec": 20.351
+  },
+  {
+    "id": "s08_gopher_portal_antora",
+    "speaker": "gopher",
+    "visual_type": "gopher_pip_img",
+    "asset": "cap_antora_08_rules.png",
+    "subtitle": "Portal Antora (10 componentes) · rules.adoc Executable ADRs + Buscador Lunr",
+    "text": "Mirad el portal Antora compilado con los nueve sandboxes del repositorio. Arriba tenemos el buscador offline con Lunr y el desplegable de módulos. Y al llegar al sandbox seis, ocho y nueve descubrimos algo genial: cada regla ruleguard en punto clef ya es un ADR ejecutable. Así que gojig genera automáticamente esta página de reglas con el motivo, el diagnóstico prescriptivo y el enlace directo a la línea en GitHub.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s08_gopher_portal_antora.wav",
+    "duration_sec": 26.55
+  },
+  {
+    "id": "s09_gopher_problema_sagas",
+    "speaker": "gopher",
+    "visual_type": "gopher_stage",
+    "micro_before": "ACTO 3 // 10_SAGAS EN VIVO: SOLO QWEN 3.5 9B + CONTINUE + GOJIG",
+    "card_title": "EL PROBLEMA DE LAS SAGAS DISTRIBUIDAS",
+    "card_bullets": [
+      "En microservicios no existe BEGIN TRANSACTION entre Inventario y Pagos",
+      "Si el pago falla tras reservar stock, el stock queda bloqueado",
+      "Solución: mensajería asíncrona MQTT + compensación automática",
+      "3 contratos fuente de verdad: openapi.yaml, asyncapi.yaml y queries.sql",
+      "Todo resuelto EN VIVO solo con Qwen 3.5 9B (12 GB VRAM) + Continue + MCP"
+    ],
+    "subtitle": "Por qué las Sagas necesitan contratos estrictos (OpenAPI + AsyncAPI MQTT + SQL)",
+    "text": "Para enseñar la fase cuatro en profundidad hemos creado el sandbox diez: sagas. En microservicios no puedes abrir una transacción SQL única entre Inventario y Pagos. Si reservas stock y luego el cobro falla, dejas datos inconsistentes salvo que lances una acción compensatoria. Por eso las sagas necesitan comunicación asíncrona por eventos MQTT, estado persistido en SQL y una puerta de entrada HTTP con OpenAPI. Vamos a ver paso a paso el código real y las llamadas internas al servidor MCP.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s09_gopher_problema_sagas.wav",
+    "duration_sec": 32.975
+  },
+  {
+    "id": "s10_real_pass1",
+    "speaker": "jarvis",
+    "visual_type": "jarvis_pip_vid",
+    "video_asset": "clip_10_sagas_continue_pass1_1080p.mp4",
+    "subtitle": "Paso 1 EN VIVO (sin guardarraíles) · Qwen 3.5 9B alucina import, mete *sql.DB e inventa columnas",
+    "text": "Nada inventado: arrancamos un workspace limpio con solo los contratos y el stub de order handler, y lanzamos el prompt inicial en Continue a nuestro Qwen tres punto cinco de nueve mil millones de parámetros en local. Mirad lo que devuelve en treinta y seis segundos sin guardarraíles: mete sql punto DB directo en el controlador, alucina un import inexistente your repo barra db, se inventa columnas SQL que no existen en schema punto sql y deja la conexión a nil lista para explotar en producción.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s10_real_pass1.wav",
+    "duration_sec": 31.475
+  },
+  {
+    "id": "s11_real_rollback",
+    "speaker": "gopher",
+    "visual_type": "gopher_pip_vid",
+    "video_asset": "clip_10_sagas_continue_mcp_1080p.mp4",
+    "subtitle": "Paso 1b EN VIVO (MCP gojig) · ruleguard caza openapiFirstRoutes y revierte vía Git",
+    "text": "Ahora activamos el servidor MCP de gojig sobre ese mismo archivo roto. Qwen llama de forma nativa a implement go feature. Por detrás el orquestador intenta refactorizar el handler en dos rondas, pero Qwen deja un HandleFunc manual cableado a mano. La pared ruleguard openapiFirstRoutes salta a cero tokens, aborta la operación y hace rollback transaccional en Git para no ensuciar el repositorio.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s11_real_rollback.wav",
+    "duration_sec": 25.2
+  },
+  {
+    "id": "s12_real_step2_domain",
+    "speaker": "jarvis",
+    "visual_type": "jarvis_pip_vid",
+    "video_asset": "clip_10_sagas_step2_domain_1080p.mp4",
+    "subtitle": "Paso 2 EN VIVO (Pregunta humana 1) · Qwen lee contratos y clava domain/saga.go puro",
+    "text": "Aquí es donde entra el humano como sistema dos: en vez de pelear con el controlador, le preguntamos a Qwen que lea primero openapi, asyncapi, schema punto sql y las reglas hexagonales, y cree solo la capa de dominio pura. Resultado en vivo: clava domain barra saga punto go a la primera, importando únicamente time, con los puertos SagaStore y EventBus, todos los eventos MQTT del contrato, y verde en go audit contracts.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s12_real_step2_domain.wav",
+    "duration_sec": 27.275
+  },
+  {
+    "id": "s12b_real_step3_orch",
+    "speaker": "gopher",
+    "visual_type": "gopher_pip_vid",
+    "video_asset": "clip_10_sagas_step3_orchestrator_1080p.mp4",
+    "subtitle": "Paso 3 EN VIVO · Qwen crea service/orchestrator.go con los 7 tópicos MQTT (y falla el import)",
+    "text": "En el paso tres el humano le pide construir el orquestador en service barra orchestrator punto go respetando los siete tópicos exactos de asyncapi y la compensación automática si falla el pago. Qwen escribe toda la lógica sin net http ni fmt println y pasa la auditoría de contratos, pero comete un fallo real muy típico de un nueve B: no lee go punto mod e importa ecommerce barra domain en vez del módulo real.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s12b_real_step3_orch.wav",
+    "duration_sec": 26.625
+  },
+  {
+    "id": "s12c_real_step4c_loop",
+    "speaker": "jarvis",
+    "visual_type": "jarvis_pip_vid",
+    "video_asset": "clip_10_sagas_step4c_compile_green_1080p.mp4",
+    "subtitle": "Paso 4 EN VIVO · Lo bueno: Qwen encadena 4 rondas autónomas con go_verify_and_autofix hasta Clean: true",
+    "text": "Tras limpiar el handler eliminando sql punto DB y el SQL crudo, observad lo mejor del harness funcionando en directo. Qwen llama a go verify and autofix y encadena él solo cuatro rondas cerradas de corrección: primero corrige los imports y la interfaz SagaStarter, luego un operador de asignación repetido, después una llave de cierre, y en la cuarta llamada el MCP devuelve Clean true: go build, go vet y ruleguard en verde con cero violaciones.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s12c_real_step4c_loop.wav",
+    "duration_sec": 28.125
+  },
+  {
+    "id": "s12d_real_step5c_vet",
+    "speaker": "gopher",
+    "visual_type": "gopher_pip_vid",
+    "video_asset": "clip_10_sagas_step5c_orchestrator_v2_1080p.mp4",
+    "subtitle": "Paso 5 EN VIVO · Revisión humana (stubs + select moneda-al-aire) + go vet caza string(int64)",
+    "text": "Pero compilar en verde no significa estar bien. Al revisar el código, el humano detecta dos trampas clásicas de un nueve B: había dejado un método publish vacío y un select que disparaba éxito y fallo a la vez como una moneda al aire. Al pedirle rehacerlo con puertos reales, el propio go vet caza en vivo otro bug silencioso de Go: convertir un entero a string produce una runa Unicode y no dígitos.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s12d_real_step5c_vet.wav",
+    "duration_sec": 24.875
+  },
+  {
+    "id": "s12e_real_step6a_orch_ok",
+    "speaker": "jarvis",
+    "visual_type": "jarvis_pip_vid",
+    "video_asset": "clip_10_sagas_step6a_orchestrator_final_1080p.mp4",
+    "subtitle": "Paso 6a EN VIVO · service/orchestrator.go de 89 líneas: puertos reales, Clean: true y Audit PASS",
+    "text": "Con esa guía humana y el bucle de go verify and autofix, Qwen genera un orquestador limpio de ochenta y nueve líneas que implementa la interfaz del handler: guarda la saga pendiente en SagaStore, suscribe tres canales con búfer en EventBus antes de publicar ningún comando, espera la reserva de inventario y luego decide entre completar o compensar con inventory compensate. Todo validado en verde con el auditor de contratos.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s12e_real_step6a_orch_ok.wav",
+    "duration_sec": 26.975
+  },
+  {
+    "id": "s12f_real_step6c_race",
+    "speaker": "gopher",
+    "visual_type": "gopher_pip_vid",
+    "video_asset": "clip_10_sagas_step6c_deadlock_fixed_green_1080p.mp4",
+    "subtitle": "Paso 6c EN VIVO · Deadlock real de sync.Mutex cazado y resuelto en 54.8s -> go test -race PASS",
+    "text": "Solo faltaba la prueba de fuego: tests unitarios de camino feliz y compensación con el detector de carreras. Qwen escribió unos fakes con mutex y al ejecutar go test con race se bloqueó por un deadlock real: Publish bloqueaba el mutex con defer y llamaba dentro a invokeHandlers que volvía a pedir el mismo lock. El humano le señaló esas líneas, Qwen liberó el mutex antes de invocar callbacks en cincuenta y cuatro segundos y ambos tests pasaron en verde con race y cero secretos.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s12f_real_step6c_race.wav",
+    "duration_sec": 28.9
+  },
+  {
+    "id": "s12g_real_proxy_wire",
+    "speaker": "jarvis",
+    "visual_type": "jarvis_pip_vid",
+    "video_asset": "clip_10_sagas_real_proxy_traces_1080p.mp4",
+    "subtitle": "Proxy :8001 + MCP_WIRE_LOG · Mensajes HTTP y JSON-RPC 2.0 100% reales (en sandboxes/10_sagas/)",
+    "text": "Y aquí tenéis la radiografía completa de toda la sesión real: cada petición POST al proxy con latencias exactas, conteo de tokens cacheados, tool calls nativos de Qwen y las tramas JSON RPC dos punto cero del MCP. Todo este inspector HTML queda archivado dentro de sandboxes diez sagas para consultarlo desde el blog. Y un matiz documentado en el README: con llama punto cpp y Qwen tres punto cinco no necesitas este proxy en el día a día, solo para grabar trazas o compatibilidad con OVMS antiguo.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s12g_real_proxy_wire.wav",
+    "duration_sec": 32.3
+  },
+  {
+    "id": "s13_gopher_antora_glosario_human",
+    "speaker": "gopher",
+    "visual_type": "gopher_pip_img",
+    "asset": "cap_antora_10_glossary.png",
+    "subtitle": "Antora [glossary] + búsqueda unificada + modo no destructivo (-doc-module=tech) + -human",
+    "text": "Y mirad cómo entra diez sagas como componente diez del portal Antora. Hemos añadido generación automática de glosario de dominio con la sintaxis nativa glossary de AsciiDoc, combinando tipos y errores del AST con términos de negocio como Saga Compensation. Además, go search relative code ahora busca también sobre la documentación viva y el glosario, el flag doc module permite añadir una sección técnica sin pisar documentación existente, y el modo human añade enlaces clicables directos a reglas y mapas.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s13_gopher_antora_glosario_human.wav",
+    "duration_sec": 32.1
+  },
+  {
+    "id": "s14_jarvis_pr_gate_wire",
+    "speaker": "jarvis",
+    "visual_type": "jarvis_pip_img",
+    "asset": "card_s14_pr_gate.png",
+    "subtitle": "Entrega verificada · go_prepare_pr + traza JSON-RPC real (firma humana obligatoria)",
+    "text": "En la captura veis la respuesta real del servidor MCP a go prepare PR sobre diez sagas. Antes de redactar el borrador del pull request, ejecuta cuatro puertas a cero tokens: go vet, go test con detector de carreras, el escáner nativo de secretos y el gate de frescura de documentación viva comprobando que ningún paquete quedó en estado stale. Si todo pasa, entrega la evidencia lista y exige siempre firma humana antes de hacer push.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s14_jarvis_pr_gate_wire.wav",
+    "duration_sec": 27.75
+  },
+  {
+    "id": "s21_gopher_capitulo_honesto",
+    "speaker": "gopher",
+    "visual_type": "gopher_stage",
+    "micro_before": "ACTO 4 // LO BUENO, LO MALO Y LAS MEJORAS v2 DEL HARNESS",
+    "card_title": "BALANCE HONESTO · 12 GB VRAM + v2",
+    "card_bullets": [
+      "Lo bueno: bucles autónomos de 3-4 rondas, go vet, ruleguard y -race a 0 tok",
+      "Problema 1: 31 schemas (5.762 tok) -> Solución: -mcp-phase y go_guide (-65% schemas)",
+      "Problema 2: read_file repetidos -> Solución: HATEOAS SNIPPET +-5 líneas + NEXT_STEP",
+      "Problema 3: atajos 9B (publish {} y _, _ =) -> Solución: .clef/anti_stubs.go + gremlins",
+      "Problema 4: deadlocks colgando Continue -> Solución: go test -race -timeout 20s"
+    ],
+    "subtitle": "Cómo convertimos los fallos reales de Qwen 3.5 9B en guardarraíles v2 de gojig",
+    "text": "Antes de cerrar, seamos totalmente honestos con lo que funcionó y lo que dolió trabajando solo con un nueve B en doce gigas de VRAM. Lo bueno fue ver a Qwen encadenar hasta cuatro rondas autónomas hasta dejar compilación, vet y ruleguard en verde. Pero descubrimos cuatro dolores reales: primero, cargar treinta y una herramientas quemaba cinco mil setecientos sesenta y dos tokens antes de saludar; segundo, el modelo repetía lecturas enteras de archivos en cada error; tercero, intentó colar atajos como métodos vacíos o silenciar errores con guiones bajos; y cuarto, un deadlock en tests colgó el timeout del IDE. Así que acabamos de implementar gojig versión dos: fases dinámicas por lenguaje natural con go guide, respuestas compactas con las diez líneas exactas del fallo y siguiente paso, timeout rápido de veinte segundos contra deadlocks, y nuevas reglas anti stubs que complementan a gremlins.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s21_gopher_capitulo_honesto.wav",
+    "duration_sec": 55.575
+  },
+  {
+    "id": "s22_jarvis_v2_ab_proof",
+    "speaker": "jarvis",
+    "visual_type": "jarvis_pip_vid",
+    "video_asset": "clip_10_sagas_step7_v2_ab_proof_1080p.mp4",
+    "subtitle": "Prueba A/B v2 EN VIVO (45.6s) · 4.139 vs 5.762 tok, 0 read_file, anti_stubs.go -> STATUS: PASS",
+    "text": "Y no os lo contamos en teoría: aquí tenéis la prueba A B en vivo con las mejoras ya activas. Inyectamos deliberadamente un método vacío y un error silenciado con guiones bajos que compilan sin quejarse. Con la fase build activa, el turno inicial cae de cinco mil setecientos sesenta y dos a cuatro mil ciento treinta y nueve tokens. Go guide enruta en español natural, go verify and autofix caza ambos atajos a cero tokens devolviendo solo el snippet de diez líneas con flechas, y Qwen los corrige sin llamar ni una sola vez a read file. En cuarenta y cinco segundos, tras seis turnos completos, el contexto acaba en cinco mil novecientos ochenta y cinco tokens y todo en verde con race.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s22_jarvis_v2_ab_proof.wav",
+    "duration_sec": 44.35
+  },
+  {
+    "id": "s15_gopher_java_react_profundo",
+    "speaker": "gopher",
+    "visual_type": "gopher_stage",
+    "micro_before": "BONUS // ¿Y EN JAVA O REACT / TYPESCRIPT?",
+    "card_title": "MISMA ARQUITECTURA, OTROS LENGUAJES",
+    "card_bullets": [
+      "Java / Spring: JDT LS + ArchUnit (paredes) + OpenAPI Gen + jOOQ + PITest + JaCoCo",
+      "React / TS: tsc + ESLint/Biome + dependency-cruiser + Orval/Zod + Stryker + Vitest",
+      "100% reutilizable: MCP reverso, Shrinking Baseline, Canonical Example y Antora",
+      "Mismo principio: 0 tokens hasta violación + contratos antes que boilerplate",
+      "OpenAPI + AsyncAPI unen front React y back Go/Java con mocks deterministas"
+    ],
+    "subtitle": "Cómo replicar el patrón neuro-simbólico de gojig en Java/Spring y React/TypeScript",
+    "text": "Una pregunta inevitable: sirve todo esto fuera de Go? Totalmente. Lo que cambia es el motor determinista detrás del MCP, no la arquitectura. En Java y Spring cambias gopls por Eclipse JDT, ruleguard por ArchUnit para blindar capas hexagonales, sqlc por jOOQ, gremlins por PITest y cobertura por JaCoCo. En React y TypeScript usas tsc, ESLint o Biome, dependency cruiser para impedir acoplamientos entre módulos, Orval con Zod para clientes tipados desde OpenAPI, Stryker para mutación y Vitest. El shrinking baseline, el canonical example, la documentación viva en Antora y el gate de PR son cien por cien reutilizables.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s15_gopher_java_react_profundo.wav",
+    "duration_sec": 39.1
+  },
+  {
+    "id": "s24_jose_cierre_v3",
+    "speaker": "jose",
+    "visual_type": "jose_avatar",
+    "micro_before": "CIERRE DE LA TRILOGÍA // GOJIG OPEN SOURCE",
+    "subtitle": "21 Tools MCP · 11 Playbooks · 23 Guardarraíles · 10 Sandboxes · Evidencia Real 12 GB VRAM",
+    "text": "Y con esto cerramos la trilogía de gojig: veintiuna tools MCP con fases dinámicas, once playbooks, veintitrés guardarraíles incluyendo anti stubs, diez sandboxes vivos en Antora y toda la evidencia real sin maquillaje de un modelo local de nueve mil millones de parámetros en doce gigas de VRAM. La lección clave que nos llevamos es clara: el futuro de programar con inteligencia artificial local no consiste en prompts infinitos ni en modelos gigantes en la nube, sino en buenas preguntas humanas, contratos claros, guardarraíles deterministas y transparencia total. Tenéis todo el código y el inspector de trazas en GitHub bajo licencia Apache dos punto cero. Nos vemos en el siguiente proyecto, equilibristas.",
+    "wav": "/home/jose/workspace/equilibristofgo/youtube/07-post/audio/wav/s24_jose_cierre_v3.wav",
+    "duration_sec": 47.977
+  }
+]
